@@ -1,0 +1,207 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>FCP SISSY 1.0 · Manual</title>
+<style>/*CSS*/</style>
+<body>
+<section class="cover">
+<!--LOGO-->
+<div class="t">De-esser for vocals · AU / VST3 plug-in</div>
+<div class="s">Tames the esses without a lisp and without eating the t's · target level instead of a threshold · listen to what is removed · up to 16 channels (7.1.4)</div>
+<span class="v">VERSION 1.0 · USER MANUAL</span>
+<div class="f">© 2026 Feliciano Chiriaco Plugins · felicianochiriaco.it · free and open-source software (GNU AGPL-3.0-only)<br>macOS 11 or later (Apple Silicon and Intel): Audio Unit and VST3 · Windows 10 / 11 and Linux 64-bit: VST3 (Beta)</div>
+</section>
+
+<h2>Contents</h2>
+<ul class="toc">
+<li>1. What SISSY is</li><li>2. Installation</li><li>3. First launch: email and support</li><li>4. Quick start</li>
+<li>5. The window</li><li>6. DETECT: Sensitivity and Split</li><li>7. LEVEL: Target, Amount and Range</li><li>8. SHAPE: Shape and Lisp Guard</li>
+<li>9. OUTPUT and Active</li><li>10. SISSY GUARD: T Guard, Mode and Delta</li><li>11. Meters</li><li>12. SISSY SCOPE</li>
+<li>13. Presets and memories A B C D</li><li>14. Multichannel</li><li>15. SISSY in your DAW</li><li>16. Mouse</li>
+<li>17. Recipes</li><li>18. FAQ</li><li>19. Credits and licences</li>
+</ul>
+
+<h2 id="what">1. What SISSY is</h2>
+<p>FCP SISSY is a <b>de-esser for vocals</b>. It turns down esses that are too loud (s, z, sh) and leaves everything else alone. It was born from a specific problem: a rap vocal with very loud, very high esses (around 10 kHz). To tame them with classic de-essers you had to cut a lot, and two things happened:</p>
+<ul>
+<li>the s started to <b>lisp</b>: it sounded like «sh», as if the singer had the tongue between the teeth;</li>
+<li>the <b>t</b> after the esses («stare», «strano», «artisti», «streaming») got <b>eaten</b>, because the cut was still active when the burst of the t arrived.</li>
+</ul>
+<p>SISSY works differently:</p>
+<ul>
+<li>it <b>recognises the ess</b> in 1 ms frames with 8 ms of lookahead: the cut starts 2 ms before the ess and closes within 3 ms when it ends;</li>
+<li><b>T Guard</b> recognises the burst of t, k and p (a sharp jump after a closure) and never touches it;</li>
+<li><b>target level</b> instead of a threshold: you say where you want the esses relative to the voice (Target), and SISSY removes only what is needed, ess by ess;</li>
+<li><b>anti-lisp</b>: in VOICE mode the ess goes down <b>as a whole, like a fader</b>, without changing colour. The cut holds still inside the ess, so the ess does not wobble;</li>
+<li><b>Range of 5 dB</b>: listening tests showed that an ess starts to lisp when it is turned down too much, however you turn it down. 5 dB is the point where the ess calms down but stays an ess;</li>
+<li><b>Delta</b>: you hear only what SISSY removes, to check that it is only esses.</li>
+</ul>
+<p>When it does not cut, the output is the input delayed by 12 ms, <b>bit-identical</b>: SISSY does not colour the voice.</p>
+<div class="fig"><img src="shots/sissy-window-en.jpg"><i>The SISSY window: the main rack on top, the SISSY SCOPE unit below (close it with the SCOPE button). In the sonogram the esses are the stripes at the top, above 5 kHz.</i></div>
+
+<h2 id="install">2. Installation</h2>
+<p>Download SISSY from its page on <b>felicianochiriaco.it</b> (after entering your email) or from <b>FCP Factory</b>, which picks the right file for your computer.</p>
+<h3>macOS (11 Big Sur or later)</h3>
+<p>There are two installers: <code>FCP-SISSY-1.0.0-AppleSilicon.pkg</code> for M1, M2, M3, M4 Macs and <code>FCP-SISSY-1.0.0-Intel.pkg</code> for Intel Macs (Apple menu › About This Mac › Chip or Processor). The installer puts:</p>
+<table><tr><th>What</th><th>Where</th></tr>
+<tr><td>Audio Unit (FCP SISSY.component)</td><td>/Library/Audio/Plug-Ins/Components</td></tr>
+<tr><td>VST3 (FCP SISSY.vst3)</td><td>/Library/Audio/Plug-Ins/VST3</td></tr>
+<tr><td>FCP Factory</td><td>Applications (if not already there)</td></tr></table>
+<ol>
+<li>Double-click the <code>.pkg</code>. The package is not signed with an Apple certificate: if macOS blocks it, <b>right-click › Open</b> (or System Settings › Privacy &amp; Security › Open Anyway).</li>
+<li>Follow the steps. At the end the installer refreshes the Audio Unit list.</li>
+<li>Open your DAW and rescan the plug-ins if needed. SISSY is under <b>FCP Plugins › FCP SISSY</b> (Audio Unit: <code>aufx Siss Fcpl</code>).</li>
+</ol>
+<h3>Windows 10 / 11 (Beta)</h3>
+<p>The setup <code>FCP-SISSY-1.0.0-Windows-x64-setup.exe</code> installs the VST3 in <code>C:\Program Files\Common Files\VST3</code>, the folder every DAW scans, and puts README, LEGGIMI, licence and the FCP Factory installer in <code>C:\Program Files\FCP SISSY</code>. At the end it offers to install FCP Factory as well. The setup is not signed: if Windows says «Windows protected your PC», click <b>More info › Run anyway</b>. The plug-in window uses the Windows web component (WebView2), already present on updated Windows 10 and 11. Remove it from Settings › Apps › FCP SISSY.</p>
+<h3>Linux (Beta)</h3>
+<p>The archive <code>FCP-SISSY-1.0.0-Linux-x64.tar.gz</code> contains the VST3, <code>install.sh</code>, README, LEGGIMI and FCP Factory (AppImage). Extract it and run <code>./install.sh</code>: it copies the plug-in to <code>~/.vst3</code> without administrator rights (<code>./install.sh --uninstall</code> removes it). On Linux, for now, the plug-in shows the <b>DAW's generic controls</b> (all parameters, automatable) and takes the <b>email</b> from FCP Factory or FCP PRECISION: launch FCP Factory once and enter your email there.</p>
+<div class="note">The Windows and Linux versions are <b>Beta</b>: built from the same code as the Mac version, but not yet tested on those systems. If you find a problem, write to Feliciano: every report helps.</div>
+
+<h2 id="first">3. First launch: email and support</h2>
+<p>Like all FCP software, SISSY asks for an <b>email</b> the first time. If you already gave it to FCP PRECISION or FCP Factory on the same computer, SISSY picks it up by itself. Until the email is there, SISSY passes the audio untouched (with the same latency, so the DAW has nothing to recalculate).</p>
+<div class="two"><div class="fig"><img src="shots/sissy-email-en.jpg"><i>The email request at first launch.</i></div>
+<div class="fig"><img src="shots/sissy-about-en.jpg"><i>About SISSY (click the logo): version, licence, email, support status, links to the site and to this manual.</i></div></div>
+<p>The email tells Feliciano who uses SISSY, recognises supporters and brings you the news (you can unsubscribe at any time). Along with the email SISSY sends only a random computer code, the version and the operating system: <b>your audio never leaves your computer</b>. Without internet it works anyway and sends the email later.</p>
+<p>SISSY is <b>free and complete</b>, with no time limit and nothing locked. If you have not donated, the first time you open it in each DAW session a support window asks you to wait <b>8 seconds</b>. With a donation to MID SIDE APS (suggested <b>10 €</b> for SISSY, <b>30 €</b> for all FCP software) the window no longer appears: in <b>About</b> type the email you donated with and press <b>Check</b>.</p>
+
+<h2 id="quick">4. Quick start</h2>
+<ol>
+<li>Insert SISSY on the vocal track, as an insert. If you use a compressor, put SISSY <b>after</b> it (the compressor brings the esses up).</li>
+<li>Open the preset menu (click the name in the display) and choose <b>Rap vocal</b> for a rap vocal, <b>Rap vocal hard esses</b> if the esses are very loud and high, <b>Sung vocal</b> for a sung vocal.</li>
+<li>Play the vocal. The <b>S</b> LED lights on every ess recognised, the <b>T</b> LED on every protected t, k, p. The counters count them.</li>
+<li>Turn <b>Target</b>: to the left the esses go down more, to the right less. Find the point where the esses stop stinging.</li>
+<li>Press <b>DELTA</b>: you should hear only esses, short and clean. If you hear bits of vowels or the t's, lower <b>Sensitivity</b> or raise <b>Split</b>. Turn DELTA off.</li>
+<li>Compare with <b>Active</b>: the voice should stay the same, only with softer esses.</li>
+</ol>
+<div class="tip">Golden rule: an ess turned down too much starts to lisp. If the ess begins to sound like «sh», do not go further with Target: lower <b>Range</b>. On the voice SISSY was born for, the limit is about <b>5 dB</b>.</div>
+
+<h2 id="window">5. The window</h2>
+<p>The window is a two-unit rack. Resize it by dragging the corner of the DAW window: the rack always scales as a whole, never cut.</p>
+<table><tr><th>Area</th><th>What is there</th></tr>
+<tr><td>Top bar</td><td>logo (click: About), preset display with arrows, IN/OUT meters, memories A B C D, ACTIVE LED and switch</td></tr>
+<tr><td>Knob row</td><td>DETECT (Sensitivity, Split), LEVEL (Target with the S LED, Amount, Range), SHAPE (Shape, Lisp Guard), OUTPUT (Output with the OVL LED)</td></tr>
+<tr><td>Middle row</td><td>needle VU (OUT or CUT), SISSY GUARD (T GUARD and MODE switches, DELTA button), S / T display with the last ess and the latency, BAND CUT (cut per band)</td></tr>
+<tr><td>Foot</td><td>I/O selector (format and channel order), language EN / IT, SCOPE button, version, help line</td></tr>
+<tr><td>SISSY SCOPE</td><td>second unit with the STEREO, WAVE, SPECTRO, SONO displays and the IN / OUT / DELTA source</td></tr></table>
+<p>Hover a control to see a help line (in English or Italian, depending on the EN IT button). The language is remembered for all instances.</p>
+<div class="fig"><img src="shots/sissy-help-en.jpg"><i>The help line, here on the Lisp Guard knob.</i></div>
+
+<h2 id="detect" class="pb">6. DETECT: Sensitivity and Split</h2>
+<p>These two controls decide <b>what an ess is</b>. For SISSY an ess is a high hiss: the energy above Split is stronger than the body of the voice (200 Hz – 3 kHz) and lasts at least 12 ms. Gaps up to 3 ms do not break it (some esses start in bursts).</p>
+<table><tr><th>Control</th><th>Values</th><th>What it does</th></tr>
+<tr><td>SENSITIVITY</td><td class="r">0…100 % (50)</td><td>How bright a sound must be to count as an ess. Higher: more sounds are taken as esses (softer z and sh too). Lower: only the clearest esses.</td></tr>
+<tr><td>SPLIT</td><td class="r">2…8 kHz (3.5 kHz)</td><td>Where the ess zone starts. Above Split there are four bands (Split, ×1.6, ×2.5, ×3.6: with 3.5 kHz they are 3.5k, 5.6k, 8.8k and 13k, the BAND CUT columns). Below is the body of the voice.</td></tr></table>
+<p>For a male voice, Split at 3–3.5 kHz works almost always. For female voices and very high esses go up to 4–5 kHz: the body of the voice stays further from the detection.</p>
+
+<h2 id="level">7. LEVEL: Target, Amount and Range</h2>
+<p>SISSY does not use a fixed threshold. It measures the <b>level of the voice</b> (the body of the vowels: the mean of the first vowels, then a 1.5 s moving average) and for every ess it computes how much it sticks out. Then it brings it to the level you choose. So if you sing softer or louder, the esses follow the voice.</p>
+<table><tr><th>Control</th><th>Values</th><th>What it does</th></tr>
+<tr><td>TARGET</td><td class="r">-30…+20 dB (-2)</td><td>Where you want the esses, relative to the voice. -6 dB: esses 6 dB below the body of the voice. The <b>S</b> LED next to it lights while SISSY is cutting an ess.</td></tr>
+<tr><td>AMOUNT</td><td class="r">0…100 % (80)</td><td>How much of the excess to remove. 100 % brings the ess exactly to Target; 50 % removes half the difference (more natural).</td></tr>
+<tr><td>RANGE</td><td class="r">0…24 dB (5)</td><td>The maximum cut, whatever happens. It is the main protection against the lisp: esses never go down more than Range.</td></tr></table>
+<div class="note"><b>Why Range starts at 5 dB.</b> The listening tests on the voice SISSY was born for gave a clear result: an ess turned down by 5 dB stays an ess; turned down by 8 or 11 dB it lisps, <b>however</b> you turn it down (even with a plain volume change, no filters). So the limit is not the colour, it is the amount. On other voices the limit may differ: raise Range only if, listening, the ess stays an ess.</div>
+<p>Example: the voice sits at -20 dB, an ess at -12 dB (8 dB above). With Target -2 and Amount 100 % the ess should go down to -22, i.e. by 10 dB; Range 5 dB stops it at -5 dB. With Amount 50 % the ess would go down by 5 dB anyway.</p>
+
+<h2 id="shape">8. SHAPE: Shape and Lisp Guard</h2>
+<p>SISSY splits the esses into four bands with a <b>linear-phase, perfect-reconstruction</b> filter bank: when all bands get the same cut, the bank cancels out and the result is a plain volume change, with no change of colour at all.</p>
+<table><tr><th>Control</th><th>Values</th><th>What it does</th></tr>
+<tr><td>SHAPE</td><td class="r">0…100 % (30)</td><td>Extra cut where the ess is harsher than usual. SISSY learns the profile of the voice's esses; if an ess has more energy than usual in one band, Shape adds cut there (always within Range).</td></tr>
+<tr><td>LISP GUARD</td><td class="r">0…12 dB (0)</td><td>0 dB: the whole ess goes down together, like a fader (the most natural in the listening tests). N dB: the softer bands may cut up to N dB less than the harshest band, so the ess is «flattened» rather than turned down.</td></tr></table>
+<p>With Lisp Guard at 0 the colour of the ess never changes. Values above 0 help when a single band stings (for example a whistle at 8 kHz) and the rest of the ess is fine: then it is better to cut only there. Always listen: in the tests every per-band cut was judged less natural than the uniform volume change.</p>
+<p>Inside the same ess the cut <b>rises at once and falls slowly</b> (0.05 dB per millisecond): the ess does not wobble while you say it.</p>
+
+<h2 id="output">9. OUTPUT and Active</h2>
+<table><tr><th>Control</th><th>Values</th><th>What it does</th></tr>
+<tr><td>OUTPUT</td><td class="r">-12…+12 dB (0)</td><td>Output volume. The <b>OVL</b> LED lights if the output goes over 0 dBFS.</td></tr>
+<tr><td>ACTIVE</td><td class="r">on / off</td><td>Switch at the top right: off, SISSY passes the audio without cutting but with the same latency (12 ms), so you compare without timing jumps and the DAW recalculates nothing.</td></tr></table>
+
+<h2 id="guard">10. SISSY GUARD: T Guard, Mode and Delta</h2>
+<table><tr><th>Control</th><th>Values</th><th>What it does</th></tr>
+<tr><td>T GUARD</td><td class="r">on / off (on)</td><td>Protects t, k and p. A burst is recognised by the sharp jump of the highs after a closure, or by the first attack after at least 15 ms of closure (the t of «artisti»). In the 10 ms after the burst no ess starts, unless the ess clearly dominates the body. The burst stays at 0 dB. The <b>T</b> LED lights on every protected burst.</td></tr>
+<tr><td>MODE</td><td class="r">VOICE / MIX (VOICE)</td><td><b>VOICE</b> for a vocal track: the whole ess goes down, body included, like a fader. <b>MIX</b> for a mix or a master: the body (below Split) is never touched, so the music under the voice stays as it is and only the highs of the ess go down.</td></tr>
+<tr><td>DELTA</td><td class="r">on / off</td><td>Button with LED: you hear <b>only what SISSY removes</b>. The VU shows «DELTA · CUT ONLY». You should hear only esses; if you hear vowels or t's, the detection is too wide.</td></tr></table>
+<div class="two"><div class="fig"><img src="shots/sissy-delta-en.jpg"><i>DELTA on: you hear only the cut. The BAND CUT columns show how much each band goes down.</i></div>
+<div class="fig"><img src="shots/sissy-small-en.jpg"><i>The main rack alone (SCOPE closed).</i></div></div>
+<div class="note">Active and Delta are listening controls: they do not change the preset (the preset name does not get the «*» mark). The panel has no keyboard shortcuts: in your DAW the space bar stays play/stop.</div>
+
+<h2 id="meters">11. Meters</h2>
+<table><tr><th>Meter</th><th>What it shows</th></tr>
+<tr><td>IN / OUT</td><td>Input and output peaks in dBFS, with the highest value of the last 1.5 s.</td></tr>
+<tr><td>VU</td><td><b>OUT</b> button: output level (0 VU = -18 dBFS). <b>CUT</b> button: how much SISSY is removing, in dB.</td></tr>
+<tr><td>S / T display</td><td>LEDs and counters of recognised esses and protected bursts; <b>LAST ESS</b>: how many dB the last ess stuck out above the voice; <b>LATENCY</b>: 12 ms.</td></tr>
+<tr><td>BAND CUT</td><td>Cut per band (BODY and the four ess bands), from 0 to Range. In VOICE with Lisp Guard 0 all columns rise together; in MIX the BODY column stays dark.</td></tr></table>
+<p>The S / T display is the fastest way to set the detection: play a phrase and count. If fewer esses are counted than you hear, raise Sensitivity; if the counter climbs on vowels too, lower it.</p>
+
+<h2 id="scope" class="pb">12. SISSY SCOPE</h2>
+<p>The second unit shows the sound in four ways. Choose the source with <b>IN</b> (input), <b>OUT</b> (output) and <b>Δ DELTA</b> (only what is removed). The SCOPE button in the foot opens and closes it; SISSY remembers the choice.</p>
+<table><tr><th>Display</th><th>What it shows</th></tr>
+<tr><td>STEREO</td><td>Goniometer (stereo image) and correlation.</td></tr>
+<tr><td>WAVE</td><td>Waveform of the last seconds: the esses are the dense, bright parts.</td></tr>
+<tr><td>SPECTRO</td><td>Spectrogram of the last 60 seconds.</td></tr>
+<tr><td>SONO</td><td>Sonogram of the last 10 seconds: the esses are the stripes at the top, above 5 kHz. With DELTA you see exactly what is removed and when.</td></tr></table>
+<div class="two"><div class="fig"><img src="shots/sissy-wave-en.jpg"><i>WAVE.</i></div><div class="fig"><img src="shots/sissy-stereo-en.jpg"><i>STEREO.</i></div></div>
+<div class="fig small"><img src="shots/sissy-spectro-en.jpg"><i>SPECTRO.</i></div>
+
+<h2 id="presets">13. Presets and memories A B C D</h2>
+<p>Click the name in the display: the menu opens with <b>Feliciano Chiriaco's presets</b> (the favourites), the factory presets by group and your own presets. The ◀ ▶ arrows step to the previous or next preset. <b>Save</b> stores the current settings as your preset; your presets are shared by all instances of SISSY and can be deleted from the menu. An asterisk «*» after the name tells you something has changed.</p>
+<div class="fig small"><img src="shots/sissy-presets-en.jpg"><i>The preset menu.</i></div>
+<table><tr><th>Group</th><th>Preset</th><th>For</th></tr>
+<tr><td>Rap</td><td>Rap vocal</td><td>Strong esses tamed, t and k untouched, no lisp (Target -3, Amount 80, Range 5)</td></tr>
+<tr><td></td><td>Rap vocal hard esses</td><td>Very loud, high esses (Target -6, Amount 90, Range 5)</td></tr>
+<tr><td></td><td>Rap ad-libs</td><td>Doubles and ad-libs with the esses further back (Target -8, Range 8)</td></tr>
+<tr><td>Vocals</td><td>Sung vocal</td><td>Natural esses on sung vocals</td></tr>
+<tr><td></td><td>Bright female vocal</td><td>Higher esses, Split at 4.5 kHz</td></tr>
+<tr><td></td><td>Gentle</td><td>Only the loudest esses, barely noticeable (Range 4)</td></tr>
+<tr><td></td><td>Podcast voice</td><td>Spoken word, lower esses (Split 3 kHz)</td></tr>
+<tr><td>Mix and master</td><td>Mix bus esses</td><td>Whole mix, MIX mode: only the esses, the music below untouched</td></tr>
+<tr><td></td><td>Master safety</td><td>Mastering, MIX mode: only esses that really stick out</td></tr></table>
+<p>The <b>memories A B C D</b> are four settings to compare on the fly: the active one saves itself when you switch to another. They are saved with the project.</p>
+
+<h2 id="multi">14. Multichannel</h2>
+<p>SISSY works on <b>1 to 16 channels</b>: mono, stereo, quad, 5.1, 7.1, 7.1.4. The cut is the same on all channels (the detection listens to the sum of the channels), so the image does not shift when an ess is turned down. The <b>LFE</b> channel is left out of the detection and is never cut. With the <b>I/O</b> selector in the foot choose the channel order at the input and at the output: SMPTE / ITU, Film / Pro Tools, DTS, AAC / MPEG.</p>
+<div class="fig small"><img src="shots/sissy-io-en.jpg"><i>On a 5.1 track: channel order at the input and at the output.</i></div>
+
+<h2 id="daw">15. SISSY in your DAW</h2>
+<ul>
+<li><b>Latency</b>: 12 ms (576 samples at 48 kHz), reported to the DAW, which compensates it. It stays the same with Active off or without an email, so the compensation never changes.</li>
+<li><b>Automation</b>: every control can be automated. In Logic, Ableton Live and REAPER the knob follows the automation during playback.</li>
+<li><b>Saving</b>: settings, preset, memories, Active and automation are saved with the project and come back on reopening (tested in Ableton Live 12, Logic Pro and REAPER).</li>
+<li><b>Logic Pro</b>: the SISSY window runs in a separate process (AUHostingService). If Logic's key commands stop responding after a click on the plug-in, click once in Logic's main window.</li>
+<li><b>Order</b>: EQ and compressor first, SISSY after; a limiter or saturator after SISSY can bring the esses back up, so check with DELTA at the end of the chain.</li>
+</ul>
+
+<h2 id="mouse">16. Mouse</h2>
+<table><tr><th>Gesture</th><th>What it does</th></tr>
+<tr><td>Drag up or down</td><td>turns the knob</td></tr>
+<tr><td>Shift or ⌘ + drag</td><td>fine adjustment</td></tr>
+<tr><td>Wheel</td><td>small steps (smaller still with Shift or ⌘)</td></tr>
+<tr><td>Double-click the knob</td><td>back to the default value</td></tr>
+<tr><td>Click the value</td><td>type an exact number</td></tr></table>
+
+<h2 id="recipes" class="pb">17. Recipes</h2>
+<h3>Rap vocal with very loud esses</h3>
+<p>Preset <b>Rap vocal hard esses</b>. Target between -4 and -8 until the esses stop stinging; Range 5. With DELTA check that the t's of «stare», «strano», «artisti» are not there. If an ess already sounds like «sh», Range 4.</p>
+<h3>Sung vocal</h3>
+<p>Preset <b>Sung vocal</b>. Amount 60–75 % for a softer cut; Target towards 0. On long notes the ess stays natural because the cut holds still inside the ess.</p>
+<h3>Podcast and spoken word</h3>
+<p>Preset <b>Podcast voice</b>. Split 3 kHz; if the voice is very close to the microphone, Sensitivity 40 %.</p>
+<h3>Whole mix or master</h3>
+<p>Preset <b>Mix bus esses</b> or <b>Master safety</b>, MIX mode: cymbals and guitars under the voice stay as they are, only the highs of the esses go down. Low Range (4–6 dB).</p>
+<h3>A single whistling band</h3>
+<p>If the ess is fine but a narrow whistle stings (BAND CUT shows one taller column), raise Shape to 60 % and try Lisp Guard 3 dB: the cut concentrates there. Compare with Lisp Guard 0 and keep what sounds more natural.</p>
+
+<h2 id="faq">18. FAQ</h2>
+<h3>The ess started to lisp.</h3>
+<p>You are removing too much. Lower Range (4–5 dB) and set Lisp Guard to 0. Do not go further with Target: past the voice's limit, the ess lisps however you turn it down.</p>
+<h3>The t's after the esses are weaker.</h3>
+<p>Check that T GUARD is on. Listen to the spot with DELTA: if you hear the t in the cut, raise Split or lower Sensitivity.</p>
+<h3>The S LED never lights.</h3>
+<p>The voice has no esses above Target: move Target to the left (more negative values) or raise Sensitivity. Also check that the email is in: without an email SISSY does not cut.</p>
+<h3>Why does SISSY have latency?</h3>
+<p>To see the ess coming before it starts (lookahead) and for the linear-phase filter bank. It is 12 ms, compensated by the DAW. To record while monitoring through SISSY, add it to the track after recording.</p>
+<h3>Does it work on instruments?</h3>
+<p>SISSY is made for vocals. On cymbals and acoustic guitars it can tame bright transients, but T GUARD protects exactly the attacks: in that case turn it off.</p>
+
+<h2 id="credits">19. Credits and licences</h2>
+<p>FCP SISSY: idea, design and listening tests by <b>Feliciano Chiriaco</b>. Code under the <b>GNU AGPL-3.0-only</b> licence: the source code is public on GitHub. The FCP and SISSY names and marks are not licensed. SISSY is an original project and is not affiliated with any other manufacturer.</p>
+<p>Third-party components (full licences inside the plug-in): VST3 SDK © Steinberg Media Technologies (MIT); WebView2 SDK © Microsoft (BSD-3-Clause, Windows only). Manual fonts: Raleway and Inter (SIL Open Font License).</p>
+<p class="mu">Donations to MID SIDE APS: <b>SISSY 10 €</b> · <b>all FCP software 30 €</b>. felicianochiriaco.it</p>
+</body></html>
