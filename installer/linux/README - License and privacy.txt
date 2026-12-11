@@ -1,7 +1,7 @@
-FCP SISSY 1.0 · License and privacy
-===================================
+FCP DESY 1.0 · License and privacy
+==================================
 
-FCP SISSY is a de-esser for vocals: it turns down esses that are too loud without making
+FCP DESY is a de-esser for vocals: it turns down esses that are too loud without making
 them lisp and without eating the t's after them. It recognises every ess with 8 ms of lookahead,
 protects the bursts of t, k and p (T Guard), brings the esses to a Target level relative to the
 voice, lowers the whole ess like a fader (no change of colour) and limits the cut with Range.
@@ -12,7 +12,7 @@ Extract this archive (double click, or in a terminal:  tar xzf <archive>.tar.gz 
 extracted folder run:  ./install.sh
 It copies the VST3 plug-in in ~/.vst3 (the folder REAPER, Bitwig, Ardour and the other DAWs scan).
 Nothing is written outside your home folder. To remove it:  ./install.sh --uninstall
-On Linux the plug-in shows the controls of your DAW (all parameters, automatable); the SISSY
+On Linux the plug-in shows the controls of your DAW (all parameters, automatable); the DESY
 window comes in a next version.
 YOUR EMAIL ON LINUX: the plug-in has no window to type it, so it takes the email you gave to
 FCP Factory (or to FCP PRECISION). Start FCP Factory once and enter your email: in the same
@@ -22,7 +22,7 @@ plug-in lets the audio pass unchanged. On some distributions libfuse2 is needed
 (Ubuntu/Debian: sudo apt install libfuse2).
 
 LICENSE
-FCP SISSY is free and open source software, released under the GNU Affero General Public
+FCP DESY is free and open source software, released under the GNU Affero General Public
 License version 3 (AGPL-3.0-only). Full text: LICENSE.txt inside the plug-in (Contents/Resources)
 and at https://www.gnu.org/licenses/agpl-3.0.html.
 You may use it for any purpose, also for commercial releases, without time limits and without
@@ -48,4 +48,4 @@ Mailing list: you can unsubscribe at any time with the link at the bottom of eve
 Your rights: you can ask to see, correct or delete your data by writing to the contact
 above. Without internet the software works anyway and sends the email later.
 
-(c) 2026 Feliciano Chiriaco Plugins · https://felicianochiriaco.it/software-sissy.html
+(c) 2026 Feliciano Chiriaco Plugins · https://felicianochiriaco.it/software-desy.html

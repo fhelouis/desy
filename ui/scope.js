@@ -1,9 +1,9 @@
-// FCP SISSY - unita' SCOPE: visualizzatori dal vivo su uno schermo a fosfori ambra.
+// FCP DESY - unita' SCOPE: visualizzatori dal vivo su uno schermo a fosfori ambra.
 //   STEREO  goniometro (M/S, Lissajous ruotato di 45 gradi) + correlazione negli ultimi 10 s + letture
 //   WAVE    forma d'onda dal vivo che scorre, 10 s, corsie L e R
 //   SPECTRO spettrogramma lungo, 60 s
 //   SONO    sonogramma dal vivo, circa 10 s, piu' dettagliato
-// Sorgente: IN (ingresso), OUT (uscita), DELTA (uscita - ingresso: solo cio' che SISSY aggiunge).
+// Sorgente: IN (ingresso), OUT (uscita), DELTA (uscita - ingresso: solo cio' che DESY aggiunge).
 // Dati: scopePush(il, ir, ol, or, sr) con i campioni nuovi (array o Float32Array); dal plugin arriva l'evento
 // {type:'audio', sr, il, ir, ol, or} (array o stringhe base64 di Float32), nel browser una prova sintetica.
 // Copyright (C) 2026 Feliciano Chiriaco - AGPL-3.0-only

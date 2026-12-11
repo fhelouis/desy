@@ -1,13 +1,13 @@
 #!/bin/zsh
-# FCP SISSY - plugin VST3 per Windows e Linux (x86_64) da questo Mac, con Zig (compilatore C/C++ con le librerie
+# FCP DESY - plugin VST3 per Windows e Linux (x86_64) da questo Mac, con Zig (compilatore C/C++ con le librerie
 # di sistema di Windows/MinGW e glibc; licenza MIT), come tools/cross-build.sh di FCP PRECISION. Il Mac usa il Makefile.
 #
 #   ZIG=/percorso/zig tools/cross-build.sh [win|linux|all]      (predefinito: all)
 #
 # Esce in build/win-x64 e build/linux-x64:
-#   FCP SISSY.vst3     plugin VST3 (Windows con la finestra HTML in WebView2; Linux con i controlli generici della DAW,
+#   FCP DESY.vst3     plugin VST3 (Windows con la finestra HTML in WebView2; Linux con i controlli generici della DAW,
 #                      l'email arriva da FCP Factory o FCP PRECISION)
-#   sissy(.exe)        riga di comando, sissy_test(.exe) prove del motore (da lanciare sul sistema giusto)
+#   desy(.exe)        riga di comando, desy_test(.exe) prove del motore (da lanciare sul sistema giusto)
 # Codice per CPU x86-64-v2 (SSE4.2, tutti i PC dal 2009 circa).
 # Copyright (C) 2026 Feliciano Chiriaco - AGPL-3.0-only
 set -euo pipefail
@@ -19,8 +19,8 @@ command -v "$ZIG" >/dev/null || { echo "Zig non trovato: ZIG=/percorso/zig tools
 export ZIG_GLOBAL_CACHE_DIR=${ZIG_GLOBAL_CACHE_DIR:-${TMPDIR:-/tmp}/zig-cache} ZIG_LOCAL_CACHE_DIR=${ZIG_LOCAL_CACHE_DIR:-${TMPDIR:-/tmp}/zig-cache}
 JOBS=${JOBS:-$(sysctl -n hw.ncpu 2>/dev/null || echo 4)}
 WHAT=${1:-all}
-VERSION=$(sed -n 's/.*kSissyVersion = "\([^"]*\)".*/\1/p' plugin/core/SissyCore.h | head -1)
-[[ -n $VERSION ]] || VERSION=1.0.0
+VERSION=$(sed -n 's/.*kDesyVersion = "\([^"]*\)".*/\1/p' plugin/core/DesyCore.h | head -1)
+[[ -n $VERSION ]] || VERSION=1.0.1
 
 VST3SDK=../PRECISION/third_party/vst3sdk
 WEBVIEW2=../PRECISION/third_party/webview2
@@ -78,13 +78,13 @@ build_one() {
   for f in engine/src/*.cpp; do printf '%s\t%s\t%s\n' "$ROOT/$f" "$ROOT/$OBJ/engine/${f:t:r}.o" "$base $warn" >> "$list"; done
   # plugin: nucleo, rete, finestra (Windows), VST3 e SDK di Steinberg (licenza MIT)
   local pl="$base -fvisibility=hidden -I$VST3SDK -I$WEBVIEW2/include -DRELEASE=1"
-  for f in plugin/core/SissyCore.cpp plugin/core/Account.cpp plugin/core/NetWin.cpp plugin/core/NetCurl.cpp; do
+  for f in plugin/core/DesyCore.cpp plugin/core/Account.cpp plugin/core/NetWin.cpp plugin/core/NetCurl.cpp; do
     printf '%s\t%s\t%s\n' "$ROOT/$f" "$ROOT/$OBJ/plugin/${f:t:r}.o" "$pl $warn" >> "$list"; done
   [[ $os == win ]] && printf '%s\t%s\t%s\n' "$ROOT/plugin/ui/WebEditorWin.cpp" "$ROOT/$OBJ/plugin/WebEditorWin.o" "$pl $warn" >> "$list"
-  printf '%s\t%s\t%s\n' "$ROOT/plugin/vst3/SissyVST3.cpp" "$ROOT/$OBJ/plugin/SissyVST3.o" "$pl -w" >> "$list"
+  printf '%s\t%s\t%s\n' "$ROOT/plugin/vst3/DesyVST3.cpp" "$ROOT/$OBJ/plugin/DesyVST3.o" "$pl -w" >> "$list"
   for f in "${SDK_COMMON[@]}" $sdkmain; do
     printf '%s\t%s\t%s\n' "$ROOT/$VST3SDK/$f" "$ROOT/$OBJ/sdk/${f//\//_}.o" "$pl -w" >> "$list"; done
-  for f in tools/sissy.cpp tests/sissy_test.cpp; do
+  for f in tools/desy.cpp tests/desy_test.cpp; do
     printf '%s\t%s\t%s\n' "$ROOT/$f" "$ROOT/$OBJ/tools/${f:t:r}.o" "$base $warn" >> "$list"; done
   compile_all "$list"
 
@@ -93,22 +93,22 @@ build_one() {
   if [[ $os == win ]]; then syslibs=(-lole32 -luuid); else syslibs=(-ldl -lpthread -lm); fi
   local ld=(-target $target -O2 -s)
   [[ $os == linux ]] && ld+=(-pthread)
-  echo "  ld sissy$ext sissy_test$ext"
-  "$ZIG" c++ $ld -o "$OUT/sissy$ext" $OBJ/tools/sissy.o $eng $syslibs
-  "$ZIG" c++ $ld -o "$OUT/sissy_test$ext" $OBJ/tools/sissy_test.o $eng $syslibs
+  echo "  ld desy$ext desy_test$ext"
+  "$ZIG" c++ $ld -o "$OUT/desy$ext" $OBJ/tools/desy.o $eng $syslibs
+  "$ZIG" c++ $ld -o "$OUT/desy_test$ext" $OBJ/tools/desy_test.o $eng $syslibs
 
-  # bundle VST3: Contents/<architettura>/FCP SISSY.(vst3|so) e Contents/Resources con interfaccia e licenze
-  local B="$OUT/FCP SISSY.vst3" bin
+  # bundle VST3: Contents/<architettura>/FCP DESY.(vst3|so) e Contents/Resources con interfaccia e licenze
+  local B="$OUT/FCP DESY.vst3" bin
   rm -rf "$B"; mkdir -p "$B/Contents/$vstdir" "$B/Contents/Resources/ui"
   local plo=($OBJ/plugin/*.o $OBJ/sdk/*.o)
   if [[ $os == win ]]; then
-    bin="$B/Contents/$vstdir/FCP SISSY.vst3"
+    bin="$B/Contents/$vstdir/FCP DESY.vst3"
     "$ZIG" c++ $ld -shared -o "$bin" $plo $eng -lole32 -luuid -lwinhttp -lshell32 -luser32 -lgdi32 -lversion
     rm -f "$B/Contents/$vstdir/"*.lib "$OUT/"*.lib 2>/dev/null || true
     cp $WEBVIEW2/x64/WebView2Loader.dll "$B/Contents/Resources/"
     cp $WEBVIEW2/LICENSE.txt "$B/Contents/Resources/LICENSE-WEBVIEW2.txt"
   else
-    bin="$B/Contents/$vstdir/FCP SISSY.so"
+    bin="$B/Contents/$vstdir/FCP DESY.so"
     "$ZIG" c++ $ld -shared -o "$bin" $plo $eng -ldl -lpthread -lm -Wl,--version-script=plugin/vst3/linux-exports.map
   fi
   cp $UI_FILES "$B/Contents/Resources/ui/"

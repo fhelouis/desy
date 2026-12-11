@@ -1,32 +1,40 @@
 #!/bin/bash
-# FCP SISSY · installer .pkg NON firmato con un certificato Apple (manca l'account sviluppatore): aprirlo con clic destro > Apri.
+# FCP DESY · installer .pkg NON firmato con un certificato Apple (manca l'account sviluppatore): aprirlo con clic destro > Apri.
 # Contiene il plugin AU (/Library/Audio/Plug-Ins/Components), il plugin VST3 (/Library/Audio/Plug-Ins/VST3) e FCP Factory
 # (come in tutti gli installer FCP, solo quella del Mac giusto). Leggimi IT/EN dentro l'installer e LEGGIMI.txt accanto.
-# uso (dalla cartella SISSY):  make pkg   ->  build/FCP-SISSY-<versione>-AppleSilicon.pkg e -Intel.pkg
+# uso (dalla cartella DESY):  make pkg   ->  build/FCP-DESY-<versione>-AppleSilicon.pkg e -Intel.pkg
 #   installer/build-pkg.sh <versione> [arm64|x86_64|universal]
 # Copyright (C) 2026 Feliciano Chiriaco - AGPL-3.0-only
 set -euo pipefail
 cd "$(dirname "$0")/.."
-VERSION="${1:-1.0.0}"
+VERSION="${1:-1.0.1}"
 ARCH="${2:-}"
 if [ -z "$ARCH" ]; then "$0" "$VERSION" arm64; "$0" "$VERSION" x86_64; exit 0; fi
 case "$ARCH" in arm64) SUFFIX=-AppleSilicon; FARCH=arm64;; x86_64) SUFFIX=-Intel; FARCH=x64;; universal) SUFFIX=; FARCH=;; *) echo "architettura sconosciuta: $ARCH"; exit 1;; esac
 B=build/pkg$SUFFIX
 rm -rf "$B"; mkdir -p "$B/root/Library/Audio/Plug-Ins/Components" "$B/root/Library/Audio/Plug-Ins/VST3" "$B/scripts" "$B/res"
-cp -R "build/plugins/FCP SISSY.component" "$B/root/Library/Audio/Plug-Ins/Components/"
-cp -R "build/plugins/FCP SISSY.vst3" "$B/root/Library/Audio/Plug-Ins/VST3/"
+cp -R "build/plugins/FCP DESY.component" "$B/root/Library/Audio/Plug-Ins/Components/"
+cp -R "build/plugins/FCP DESY.vst3" "$B/root/Library/Audio/Plug-Ins/VST3/"
 if [ "$ARCH" != universal ]; then
   while IFS= read -r -d '' f; do
     a=$(lipo -archs "$f" 2>/dev/null || true)
     case "$a" in *" "*) lipo -thin "$ARCH" "$f" -output "$f.thin" && mv "$f.thin" "$f";; esac
   done < <(find "$B/root" -type f -print0)
 fi
-for X in "$B/root/Library/Audio/Plug-Ins/Components/FCP SISSY.component" "$B/root/Library/Audio/Plug-Ins/VST3/FCP SISSY.vst3"; do
+for X in "$B/root/Library/Audio/Plug-Ins/Components/FCP DESY.component" "$B/root/Library/Audio/Plug-Ins/VST3/FCP DESY.vst3"; do
   codesign --force --deep --sign - --timestamp=none "$X" >/dev/null 2>&1
   codesign --verify --deep --strict "$X"
 done
 cat > "$B/scripts/postinstall" <<'EOS'
 #!/bin/bash
+# fino alla 1.0.0 il plugin si chiamava FCP SISSY (stessi codici AU e VST3): si toglie, se no le DAW vedono due plugin uguali
+rm -rf "/Library/Audio/Plug-Ins/Components/FCP SISSY.component" "/Library/Audio/Plug-Ins/VST3/FCP SISSY.vst3"
+U=$(/usr/bin/stat -f%Su /dev/console 2>/dev/null || true)
+if [ -n "$U" ] && [ "$U" != root ]; then
+  H=$(/usr/bin/dscl . -read "/Users/$U" NFSHomeDirectory 2>/dev/null | /usr/bin/awk '{print $2}')
+  [ -n "$H" ] && rm -rf "$H/Library/Audio/Plug-Ins/Components/FCP SISSY.component" "$H/Library/Audio/Plug-Ins/VST3/FCP SISSY.vst3"
+fi
+/usr/sbin/pkgutil --forget it.felicianochiriaco.sissy.pkg >/dev/null 2>&1 || true
 # le DAW rileggono l'elenco delle Audio Unit
 /usr/bin/killall -9 AudioComponentRegistrar 2>/dev/null || true
 exit 0
@@ -38,14 +46,14 @@ p=sys.argv[1]; d=plistlib.load(open(p,"rb"))
 for c in d: c["BundleIsRelocatable"]=False; c["BundleOverwriteAction"]="upgrade"
 plistlib.dump(d,open(p,"wb"))' "$B/components.plist"
 pkgbuild --root "$B/root" --component-plist "$B/components.plist" --scripts "$B/scripts" \
-  --identifier it.felicianochiriaco.sissy.pkg --version "$VERSION" --install-location / "$B/core.pkg"
+  --identifier it.felicianochiriaco.desy.pkg --version "$VERSION" --install-location / "$B/core.pkg"
 source "../VIXER/FCP-FACTORY-app/scripts/pkg-factory.sh" "$B" "$FARCH"
 case "$ARCH" in arm64) HOSTS=arm64;; x86_64) HOSTS=x86_64;; *) HOSTS=arm64,x86_64;; esac
 cp installer/benvenuto.html installer/leggimi.html "$B/res/"
 cat > "$B/distribution.xml" <<EOX
 <?xml version="1.0" encoding="utf-8"?>
 <installer-gui-script minSpecVersion="2">
-  <title>FCP SISSY $VERSION</title>
+  <title>FCP DESY $VERSION</title>
   <organization>it.felicianochiriaco</organization>
   <welcome file="benvenuto.html" mime-type="text/html"/>
   <readme file="leggimi.html" mime-type="text/html"/>
@@ -53,11 +61,11 @@ cat > "$B/distribution.xml" <<EOX
   <volume-check><allowed-os-versions><os-version min="11.0"/></allowed-os-versions></volume-check>
   $FACTORY_DIST_SCRIPT
   <choices-outline><line choice="core"/>$FACTORY_DIST_OUTLINE</choices-outline>
-  <choice id="core" title="FCP SISSY"><pkg-ref id="it.felicianochiriaco.sissy.pkg"/></choice>
-  <pkg-ref id="it.felicianochiriaco.sissy.pkg" version="$VERSION" onConclusion="none">core.pkg</pkg-ref>
+  <choice id="core" title="FCP DESY"><pkg-ref id="it.felicianochiriaco.desy.pkg"/></choice>
+  <pkg-ref id="it.felicianochiriaco.desy.pkg" version="$VERSION" onConclusion="none">core.pkg</pkg-ref>
   $FACTORY_DIST_CHOICES
 </installer-gui-script>
 EOX
-OUT="build/FCP-SISSY-$VERSION$SUFFIX.pkg"
+OUT="build/FCP-DESY-$VERSION$SUFFIX.pkg"
 productbuild --distribution "$B/distribution.xml" --resources "$B/res" --package-path "$B" "$OUT"
 echo "creato: $OUT ($(du -h "$OUT" | cut -f1)) — NON firmato/notarizzato: aprire con clic destro > Apri"

@@ -1,4 +1,4 @@
-// FCP SISSY - preset di fabbrica. FILE GENERATO da tools/gen-presets.py (sorgente: presets.json): non modificarlo a mano.
+// FCP DESY - preset di fabbrica. FILE GENERATO da tools/gen-presets.py (sorgente: presets.json): non modificarlo a mano.
 'use strict';
 const FC_PRESETS = [
  {

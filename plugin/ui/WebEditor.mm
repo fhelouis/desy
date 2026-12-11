@@ -1,6 +1,6 @@
-// FCP SISSY - finestra del plugin (WKWebView), dal codice di FCP PRECISION. Compilato con ARC.
+// FCP DESY - finestra del plugin (WKWebView), dal codice di FCP PRECISION. Compilato con ARC.
 // Copyright (C) 2026 Feliciano Chiriaco - AGPL-3.0-only
-// I nomi delle classi Objective-C finiscono con SISSY_UI_SUFFIX (AU / VST3): due formati dello stesso
+// I nomi delle classi Objective-C finiscono con DESY_UI_SUFFIX (AU / VST3): due formati dello stesso
 // plugin caricati nella stessa DAW non devono avere classi con lo stesso nome.
 #import <Cocoa/Cocoa.h>
 #import <WebKit/WebKit.h>
@@ -11,22 +11,22 @@
 
 #include "WebEditor.h"
 #include "../core/Account.h"
-#include "../core/SissyCore.h"
-#include "sissy/Json.h"
+#include "../core/DesyCore.h"
+#include "desy/Json.h"
 
-#ifndef SISSY_UI_SUFFIX
-#define SISSY_UI_SUFFIX _Dev
+#ifndef DESY_UI_SUFFIX
+#define DESY_UI_SUFFIX _Dev
 #endif
 #define HOM_CAT2(a, b) a##b
 #define HOM_CAT(a, b) HOM_CAT2(a, b)
-#define HOM_CLASS(n) HOM_CAT(n, SISSY_UI_SUFFIX)
+#define HOM_CLASS(n) HOM_CAT(n, DESY_UI_SUFFIX)
 
-#define SchemeHandler HOM_CLASS(FCPSissyScheme)
-#define Bridge HOM_CLASS(FCPSissyBridge)
-#define EditorView HOM_CLASS(FCPSissyEditorView)
-#define WebView HOM_CLASS(FCPSissyWebView)
+#define SchemeHandler HOM_CLASS(FCPDesyScheme)
+#define Bridge HOM_CLASS(FCPDesyBridge)
+#define EditorView HOM_CLASS(FCPDesyEditorView)
+#define WebView HOM_CLASS(FCPDesyWebView)
 
-using sissy::SissyCore;
+using desy::DesyCore;
 
 // Server delle licenze dell'ecosistema FCP (Google Apps Script, sola lettura con action "status").
 static NSString* const kLicenseUrl =
@@ -36,26 +36,26 @@ static bool gNagShown = false;
 // Messaggi di Feliciano agli utenti (stesso file di VIXER e FCP Factory, sola lettura, nessun dato inviato).
 static NSString* const kMessagesUrl = @"https://felicianochiriaco.it/factory/messages.json";
 
-// File condivisi dalle istanze del plugin: ~/Library/Application Support/FCP SISSY/<nome>.json
+// File condivisi dalle istanze del plugin: ~/Library/Application Support/FCP DESY/<nome>.json
 static NSString* storePath(NSString* name) {
     if (![name isEqualToString:@"lang"] && ![name isEqualToString:@"license"] && ![name isEqualToString:@"presets"] &&
         ![name isEqualToString:@"msgseen"]) return nil;
-    // stessa cartella di account.json (FCP_SISSY_DIR nelle prove)
-    NSString* dir = [NSString stringWithUTF8String:sissy::account::dir().c_str()];
+    // stessa cartella di account.json (FCP_DESY_DIR nelle prove)
+    NSString* dir = [NSString stringWithUTF8String:desy::account::dir().c_str()];
     if (!dir.length) return nil;
     [[NSFileManager defaultManager] createDirectoryAtPath:dir withIntermediateDirectories:YES attributes:nil error:nil];
     return [dir stringByAppendingPathComponent:[name stringByAppendingString:@".json"]];
 }
-using Link = std::shared_ptr<SissyCore::UiLink>;
+using Link = std::shared_ptr<DesyCore::UiLink>;
 
-// Ponte JavaScript: window.sissy (vedi ui/app.js e ui/about.js)
+// Ponte JavaScript: window.desy (vedi ui/app.js e ui/about.js)
 static NSString* const kBridgeJs =
     @"(() => {\n"
-     "  const h = window.webkit.messageHandlers.sissy;\n"
+     "  const h = window.webkit.messageHandlers.desy;\n"
      "  const ls = [];\n"
      "  window.__pe = ev => { for (const f of ls) { try { f(ev); } catch (e) { console.error(e); } } };\n"
      "  const call = (kind, data) => h.postMessage({ kind, data: data == null ? '' : data });\n"
-     "  window.sissy = {\n"
+     "  window.desy = {\n"
      "    plugin: true,\n"
      "    send: cmd => call('send', JSON.stringify(cmd)),\n"
      "    info: () => call('version').then(v => ({ plugin: true, version: v })),\n"
@@ -72,7 +72,7 @@ static NSString* const kBridgeJs =
      "  };\n"
      "})();\n";
 
-// ---------- file dell'interfaccia serviti come sissy://ui/...
+// ---------- file dell'interfaccia serviti come desy://ui/...
 @interface SchemeHandler : NSObject <WKURLSchemeHandler>
 @property(nonatomic, copy) NSString* root;
 @end
@@ -152,10 +152,10 @@ static NSString* const kBridgeJs =
         return;
     }
     if ([kind isEqualToString:@"accountGet"]) {  // email obbligatoria: rilegge account.json (anche se inserita nell'app)
-        sissy::account::refresh();
-        sissy::account::Data a = sissy::account::load();
-        bool ok = sissy::account::validEmail(a.email);
-        std::string j = std::string("{\"email\":") + sissy::JsonWriter::quote(ok ? a.email : std::string()) +
+        desy::account::refresh();
+        desy::account::Data a = desy::account::load();
+        bool ok = desy::account::validEmail(a.email);
+        std::string j = std::string("{\"email\":") + desy::JsonWriter::quote(ok ? a.email : std::string()) +
                         ",\"valid\":" + (ok ? "true" : "false") + "}";
         reply([NSString stringWithUTF8String:j.c_str()], nil);
         return;
@@ -171,9 +171,9 @@ static NSString* const kBridgeJs =
             tag = link->core ? link->core->versionTag() : std::string("plugin");
         }
         dispatch_async(dispatch_get_global_queue(QOS_CLASS_USER_INITIATED, 0), ^{
-            sissy::account::Reply r = sissy::account::submit(email, tag, lang);
-            NSString* t = r == sissy::account::Reply::Ok ? @"{\"ok\":true}"
-                        : r == sissy::account::Reply::InvalidEmail ? @"{\"ok\":false,\"error\":\"invalid_email\"}"
+            desy::account::Reply r = desy::account::submit(email, tag, lang);
+            NSString* t = r == desy::account::Reply::Ok ? @"{\"ok\":true}"
+                        : r == desy::account::Reply::InvalidEmail ? @"{\"ok\":false,\"error\":\"invalid_email\"}"
                         : @"{\"ok\":true,\"offline\":true}";
             dispatch_async(dispatch_get_main_queue(), ^{ reply(t, nil); });
         });
@@ -203,7 +203,7 @@ static NSString* const kBridgeJs =
     if ([kind isEqualToString:@"nagDone"]) { gNagShown = true; reply(nil, nil); return; }
 
     std::lock_guard<std::mutex> g(link->m);
-    SissyCore* core = link->core;
+    DesyCore* core = link->core;
     if (!core) { reply(nil, nil); return; }
     if ([kind isEqualToString:@"ready"]) {
         __weak WKWebView* weakWeb = self.web;
@@ -254,14 +254,14 @@ static NSString* const kBridgeJs =
         if (link->core) link->core->detachUi();
     }
     if (self.web) {
-        [self.web.configuration.userContentController removeScriptMessageHandlerForName:@"sissy"];
+        [self.web.configuration.userContentController removeScriptMessageHandlerForName:@"desy"];
         [self.web stopLoading];
     }
 }
 - (void)dealloc { [self detach]; }
 @end
 
-void* sissyCreateEditor(SissyCore* core, const char* uiDir, double width, double height) {
+void* desyCreateEditor(DesyCore* core, const char* uiDir, double width, double height) {
     @autoreleasepool {
         NSRect frame = NSMakeRect(0, 0, width, height);
         EditorView* view = [[EditorView alloc] initWithFrame:frame];
@@ -271,14 +271,14 @@ void* sissyCreateEditor(SissyCore* core, const char* uiDir, double width, double
         WKWebViewConfiguration* cfg = [[WKWebViewConfiguration alloc] init];
         SchemeHandler* sh = [[SchemeHandler alloc] init];
         sh.root = [NSString stringWithUTF8String:uiDir ? uiDir : ""];
-        [cfg setURLSchemeHandler:sh forURLScheme:@"sissy"];
+        [cfg setURLSchemeHandler:sh forURLScheme:@"desy"];
         Bridge* bridge = [[Bridge alloc] init];
         bridge->link = core->uiLink();
         WKUserContentController* ucc = cfg.userContentController;
         [ucc addUserScript:[[WKUserScript alloc] initWithSource:kBridgeJs
                                                   injectionTime:WKUserScriptInjectionTimeAtDocumentStart
                                                forMainFrameOnly:YES]];
-        [ucc addScriptMessageHandlerWithReply:bridge contentWorld:WKContentWorld.pageWorld name:@"sissy"];
+        [ucc addScriptMessageHandlerWithReply:bridge contentWorld:WKContentWorld.pageWorld name:@"desy"];
 
         WKWebView* web = [[WebView alloc] initWithFrame:view.bounds configuration:cfg];
         web.autoresizingMask = NSViewWidthSizable | NSViewHeightSizable;
@@ -287,12 +287,12 @@ void* sissyCreateEditor(SissyCore* core, const char* uiDir, double width, double
         view.web = web;
         view.bridge = bridge;
         [view addSubview:web];
-        [web loadRequest:[NSURLRequest requestWithURL:[NSURL URLWithString:@"sissy://ui/index.html"]]];
+        [web loadRequest:[NSURLRequest requestWithURL:[NSURL URLWithString:@"desy://ui/index.html"]]];
         return (__bridge_retained void*)view;
     }
 }
 
-void sissyReleaseEditor(void* v) {
+void desyReleaseEditor(void* v) {
     if (!v) return;
     EditorView* view = (__bridge_transfer EditorView*)v;
     [view detach];
@@ -300,21 +300,21 @@ void sissyReleaseEditor(void* v) {
     view = nil;
 }
 
-void sissyAttachEditor(void* v, void* parent) {
+void desyAttachEditor(void* v, void* parent) {
     if (!v || !parent) return;
     NSView* view = (__bridge NSView*)v;
     NSView* p = (__bridge NSView*)parent;
     [p addSubview:view];
 }
 
-void sissyResizeEditor(void* v, double width, double height) {
+void desyResizeEditor(void* v, double width, double height) {
     if (!v) return;
     NSView* view = (__bridge NSView*)v;
     [view setFrame:NSMakeRect(0, 0, width, height)];
 }
 
 static void uiAnchor() {}
-const char* sissyUiDir() {
+const char* desyUiDir() {
     static std::string dir = [] {
         Dl_info info;
         if (!dladdr((const void*)&uiAnchor, &info) || !info.dli_fname) return std::string();

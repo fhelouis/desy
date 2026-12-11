@@ -1,12 +1,12 @@
-// FCP SISSY - pannello. Parla con il plugin attraverso window.sissy (WebEditor del plugin):
+// FCP DESY - pannello. Parla con il plugin attraverso window.desy (WebEditor del plugin):
 //   pannello -> plugin: send({type:'set', id, value}) / {type:'begin'|'end', id} (gesti per l'automazione della DAW)
 //                       {type:'ui', data} (memorie A-D e preset, salvati nello stato del plugin)
 //   plugin -> pannello: onEvent({type:'params', values}) / {type:'meters', m} / {type:'ui', data} / {type:'layout', key, channels}
-// Aperto da solo in un browser (senza window.sissy) mostra una prova con misure finte.
+// Aperto da solo in un browser (senza window.desy) mostra una prova con misure finte.
 // Copyright (C) 2026 Feliciano Chiriaco - AGPL-3.0-only
 'use strict';
 
-// ---------------------------------------------------------------- parametri (stessi id e intervalli di Sissy.cpp)
+// ---------------------------------------------------------------- parametri (stessi id e intervalli di Desy.cpp)
 const P = {
   active: { min: 0, max: 1, def: 1, steps: 2 },
   target: { min: -30, max: 20, def: -2, unit: 'dB' },
@@ -65,11 +65,11 @@ const HELP = {
   tGuard: ['Protects t, k and p: the short burst after a silence is never cut, not even right after an ess ("st", "str").', 'Protegge t, k e p: lo scoppio breve dopo un silenzio non viene mai tagliato, nemmeno subito dopo una esse ("st", "str").'],
   sens: ['How bright a sound must be to count as an ess. Higher catches softer esses.', 'Quanto deve essere acuto un suono per essere una esse. Più alto prende anche le esse più deboli.'],
   mode: ['VOICE: for vocal tracks, the whole ess goes down together (no lisp). MIX: on a mix only the ess region is cut, the music below is untouched.', 'VOICE: per tracce voce, tutta la esse scende insieme (niente lisp). MIX: su un mix si taglia solo la zona delle esse, la musica sotto non si tocca.'],
-  delta: ['DELTA: listen only to what SISSY removes, to check that only the esses go. Click again to hear the result.', 'DELTA: ascolta solo quello che SISSY toglie, per controllare che vadano via solo le esse. Clicca di nuovo per sentire il risultato.'],
+  delta: ['DELTA: listen only to what DESY removes, to check that only the esses go. Click again to hear the result.', 'DELTA: ascolta solo quello che DESY toglie, per controllare che vadano via solo le esse. Clicca di nuovo per sentire il risultato.'],
   output: ['Output level.', 'Livello d\'uscita.'],
   active: ['On/off for A/B comparisons (the latency stays the same).', 'Acceso/spento per i confronti A/B (la latenza resta uguale).'],
   scopeView: ['DISPLAY: STEREO goniometer and correlation, WAVE 10 s waveform, SPECTRO 60 s spectrogram, SONO detailed 10 s sonogram.', 'DISPLAY: STEREO goniometro e correlazione, WAVE forma d\'onda di 10 s, SPECTRO spettrogramma di 60 s, SONO sonogramma dettagliato di 10 s.'],
-  scopeSrc: ['What the scope shows: IN the original, OUT the processed signal, DELTA only what SISSY removes.', 'Cosa mostra lo scope: IN l\'originale, OUT il segnale processato, DELTA solo quello che SISSY toglie.'],
+  scopeSrc: ['What the scope shows: IN the original, OUT the processed signal, DELTA only what DESY removes.', 'Cosa mostra lo scope: IN l\'originale, OUT il segnale processato, DELTA solo quello che DESY toglie.'],
   bands: ['Cut on each band right now: BODY (below Split) and the four bands of the ess.', 'Taglio di ogni banda in questo momento: BODY (sotto Split) e le quattro bande della esse.'],
   status: ['S lights up while an ess is being cut, T when a t/k/p is protected. Counters since playback started.', 'S si accende mentre una esse viene tagliata, T quando una t/k/p viene protetta. Contatori dall\'avvio.'],
 };
@@ -88,7 +88,7 @@ function allPresets() {  // ordine delle frecce: Init, fabbrica per gruppo, poi 
 }
 
 // ---------------------------------------------------------------- ponte con il plugin (o prova nel browser)
-const H = window.sissy || (() => {
+const H = window.desy || (() => {
   const ls = [];
   return { plugin: false, send: () => {}, onEvent: f => ls.push(f), _emit: e => ls.forEach(f => f(e)) };
 })();
@@ -96,8 +96,8 @@ const UI = { slot: 0, slots: [null, null, null, null], preset: 'Init', scope: tr
 const send = m => { try { H.send(m); } catch (e) {} };
 const saveUi = () => send({ type: 'ui', data: UI });
 // file condiviso (preset dell'utente): nel plugin H.store / H.storeSet, nel browser localStorage
-const store = async k => { try { return H.store ? await H.store(k) : localStorage.getItem('sissy.' + k); } catch (e) { return null; } };
-const storeSet = (k, v) => { try { if (H.storeSet) H.storeSet(k, v); else localStorage.setItem('sissy.' + k, v); } catch (e) {} };
+const store = async k => { try { return H.store ? await H.store(k) : localStorage.getItem('desy.' + k); } catch (e) { return null; } };
+const storeSet = (k, v) => { try { if (H.storeSet) H.storeSet(k, v); else localStorage.setItem('desy.' + k, v); } catch (e) {} };
 async function loadUserPresets() {
   try { const j = JSON.parse(await store('presets') || '[]'); USER_PRESETS = Array.isArray(j) ? j.filter(x => x && x.name && x.values) : []; } catch (e) { USER_PRESETS = []; }
 }
@@ -263,7 +263,7 @@ function build() {
   );
   document.getElementById('sw-active').append(toggle('active', 'ACTIVE', 'ON', 'OFF', true));
   const g = document.getElementById('guard');
-  g.append(el('div', 'gt', 'SISSY GUARD'));
+  g.append(el('div', 'gt', 'DESY GUARD'));
   const tgs = el('div', 'tgs');
   tgs.append(toggle('tGuard', 'T GUARD'), toggle('mode', 'MODE', 'MIX', 'VOICE'), pushBtn('delta', 'DELTA', 'HEAR CUT'));
   g.append(tgs);
@@ -476,7 +476,7 @@ function vuDraw(dt) {
   }
   g.fillStyle = '#3d2e4f'; g.font = '800 26px Helvetica Neue, Arial';
   g.fillText(VU.mode === 'out' ? 'VU' : 'ESS CUT', cx, Hh - 62);
-  g.font = '700 14px Helvetica Neue, Arial'; g.fillText('SISSY', cx, Hh - 38);
+  g.font = '700 14px Helvetica Neue, Arial'; g.fillText('DESY', cx, Hh - 38);
   // lancetta con balistica (300 ms)
   const m = METERS;
   const target = VU.mode === 'out' ? Math.max(-20, Math.min(3, m.outRmsDb + 18)) : -Math.min(20, m.cutDb);
@@ -559,7 +559,7 @@ H.onEvent(ev => {
 });
 
 // ---------------------------------------------------------------- formato e ordine dei canali (protocollo multicanale)
-// Dentro SISSY l'ordine e' SMPTE/ITU; IN e OUT dicono in che ordine arrivano e devono uscire i canali.
+// Dentro DESY l'ordine e' SMPTE/ITU; IN e OUT dicono in che ordine arrivano e devono uscire i canali.
 const IO = { key: 'stereo', channels: 2, inOrder: 'smpte', outOrder: 'smpte',
   orders: [{ key: 'smpte', name: 'SMPTE / ITU' }, { key: 'film', name: 'Film / Pro Tools' }, { key: 'dts', name: 'DTS' }, { key: 'aac', name: 'AAC / MPEG' }] };
 const ORDER_SEQ = {
@@ -568,7 +568,7 @@ const ORDER_SEQ = {
 const ORDER_SHORT = { smpte: 'SMPTE', film: 'FILM', dts: 'DTS', aac: 'AAC' };
 function showIo() {
   const multi = [6, 8, 12].includes(IO.channels);
-  document.getElementById('ver').textContent = 'SISSY 1.0 · ' + String(IO.key || '').toUpperCase();
+  document.getElementById('ver').textContent = 'DESY 1.0 · ' + String(IO.key || '').toUpperCase();
   const b = document.getElementById('ioBtn');
   b.textContent = multi ? `IN ${ORDER_SHORT[IO.inOrder] || 'SMPTE'} · OUT ${ORDER_SHORT[IO.outOrder] || 'SMPTE'}` : 'I/O ' + (IO.channels === 1 ? 'MONO' : IO.channels === 2 ? 'STEREO' : IO.channels + ' CH');
   b.classList.toggle('on', multi && (IO.inOrder !== 'smpte' || IO.outOrder !== 'smpte'));
@@ -632,7 +632,7 @@ function buildScope() {
 
 function applyLang() {
   document.querySelectorAll('.mbtn').forEach((b, i) => b.title = T('Memory ', 'Memoria ') + 'ABCD'[i] + T(': saved automatically when you switch', ': si salva da sola quando passi a un\'altra'));
-  document.getElementById('scopeBtn').title = T('Show or hide the SISSY SCOPE unit: stereo, waveform, spectrogram, sonogram', 'Mostra o nasconde l\'unità SISSY SCOPE: stereo, forma d\'onda, spettrogramma, sonogramma');
+  document.getElementById('scopeBtn').title = T('Show or hide the DESY SCOPE unit: stereo, waveform, spectrogram, sonogram', 'Mostra o nasconde l\'unità DESY SCOPE: stereo, forma d\'onda, spettrogramma, sonogramma');
   document.getElementById('presetName').title = T('Presets: click for the menu, save your own', 'Preset: clic per il menu, salva i tuoi');
   const lb = document.getElementById('langBtn');
   lb.innerHTML = `<b class="${IT ? '' : 'on'}">EN</b> <b class="${IT ? 'on' : ''}">IT</b>`;

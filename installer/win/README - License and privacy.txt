@@ -1,7 +1,7 @@
-﻿FCP SISSY 1.0 · License and privacy
-===================================
+﻿FCP DESY 1.0 · License and privacy
+==================================
 
-FCP SISSY is a de-esser for vocals: it turns down esses that are too loud without making
+FCP DESY is a de-esser for vocals: it turns down esses that are too loud without making
 them lisp and without eating the t's after them. It recognises every ess with 8 ms of lookahead,
 protects the bursts of t, k and p (T Guard), brings the esses to a Target level relative to the
 voice, lowers the whole ess like a fader (no change of colour) and limits the cut with Range.
@@ -13,15 +13,15 @@ C:\Program Files\Common Files\VST3, the shared folder that every DAW scans
 (Ableton Live, REAPER, Cubase, Studio One, FL Studio, Bitwig...). Then rescan the plug-ins.
 At the end the setup offers to install FCP Factory too: the free app to download and update all
 FCP software, manuals, patches and tutorials. Its installer (FCP-Factory-win-setup.exe) also stays
-in C:\Program Files\FCP SISSY, next to this file, so you can install it later.
+in C:\Program Files\FCP DESY, next to this file, so you can install it later.
 The setup is not signed (Beta). If Windows says "Windows protected your PC":
 click "More info" > "Run anyway".
 The plug-in window uses the web component of Windows 10 and 11 (WebView2), already present on
 most computers. If the window stays empty, update Windows: the audio works anyway.
-To remove SISSY: Settings > Apps > FCP SISSY > Uninstall.
+To remove DESY: Settings > Apps > FCP DESY > Uninstall.
 
 LICENSE
-FCP SISSY is free and open source software, released under the GNU Affero General Public
+FCP DESY is free and open source software, released under the GNU Affero General Public
 License version 3 (AGPL-3.0-only). Full text: LICENSE.txt inside the plug-in (Contents/Resources)
 and at https://www.gnu.org/licenses/agpl-3.0.html.
 You may use it for any purpose, also for commercial releases, without time limits and without
@@ -47,4 +47,4 @@ Mailing list: you can unsubscribe at any time with the link at the bottom of eve
 Your rights: you can ask to see, correct or delete your data by writing to the contact
 above. Without internet the software works anyway and sends the email later.
 
-(c) 2026 Feliciano Chiriaco Plugins · https://felicianochiriaco.it/software-sissy.html
+(c) 2026 Feliciano Chiriaco Plugins · https://felicianochiriaco.it/software-desy.html

@@ -1,4 +1,4 @@
-// FCP SISSY (dal codice di FCP PRECISION) - HTTPS con WinHTTP (Windows), per la registrazione dell'email e la finestra del plugin.
+// FCP DESY (dal codice di FCP PRECISION) - HTTPS con WinHTTP (Windows), per la registrazione dell'email e la finestra del plugin.
 // Copyright (C) 2026 Feliciano Chiriaco - AGPL-3.0-only
 #ifdef _WIN32
 #ifndef WIN32_LEAN_AND_MEAN
@@ -13,7 +13,7 @@
 #include "Account.h"
 #include "Http.h"
 
-namespace sissy {
+namespace desy {
 namespace net {
 
 static std::wstring widen(const std::string& s) {
@@ -41,9 +41,9 @@ bool request(const char* method, const std::string& url, const std::string& body
     if (c.nScheme != INTERNET_SCHEME_HTTPS && c.nScheme != INTERNET_SCHEME_HTTP) return false;
     const std::wstring target = std::wstring(path) + extra;
 
-    HINTERNET s = WinHttpOpen(L"FCP SISSY", WINHTTP_ACCESS_TYPE_AUTOMATIC_PROXY, WINHTTP_NO_PROXY_NAME,
+    HINTERNET s = WinHttpOpen(L"FCP DESY", WINHTTP_ACCESS_TYPE_AUTOMATIC_PROXY, WINHTTP_NO_PROXY_NAME,
                               WINHTTP_NO_PROXY_BYPASS, 0);
-    if (!s) s = WinHttpOpen(L"FCP SISSY", WINHTTP_ACCESS_TYPE_DEFAULT_PROXY, WINHTTP_NO_PROXY_NAME, WINHTTP_NO_PROXY_BYPASS, 0);
+    if (!s) s = WinHttpOpen(L"FCP DESY", WINHTTP_ACCESS_TYPE_DEFAULT_PROXY, WINHTTP_NO_PROXY_NAME, WINHTTP_NO_PROXY_BYPASS, 0);
     if (!s) return false;
     const int ms = int(timeoutSec * 1000);
     WinHttpSetTimeouts(s, ms, ms, ms, ms);
@@ -83,15 +83,15 @@ bool request(const char* method, const std::string& url, const std::string& body
 }
 
 }  // namespace net
-}  // namespace sissy
+}  // namespace desy
 
 // impostato al caricamento del plugin, prima di qualsiasi istanza
 namespace {
 struct InstallTransport {
     InstallTransport() {
-        sissy::account::setTransport([](const std::string& url, const std::string& body, double t, std::string& reply) {
+        desy::account::setTransport([](const std::string& url, const std::string& body, double t, std::string& reply) {
             int code = 0;
-            return sissy::net::request("POST", url, body, t, reply, &code) && code >= 200 && code < 400;
+            return desy::net::request("POST", url, body, t, reply, &code) && code >= 200 && code < 400;
         });
     }
 };

@@ -1,33 +1,33 @@
 #!/bin/zsh
-# FCP SISSY - setup Windows (.exe, NSIS) e archivio Linux (.tar.gz) dai plugin di tools/cross-build.sh.
+# FCP DESY - setup Windows (.exe, NSIS) e archivio Linux (.tar.gz) dai plugin di tools/cross-build.sh.
 # Ognuno contiene README, LEGGIMI e l'installer di FCP Factory (regola dell'ecosistema FCP).
 #   prima: ZIG=/percorso/zig tools/cross-build.sh all
-#   uso:   zsh installer/build-xplat.sh [win|linux|all]   ->  build/FCP-SISSY-<v>-Windows-x64-setup.exe, build/FCP-SISSY-<v>-Linux-x64.tar.gz
+#   uso:   zsh installer/build-xplat.sh [win|linux|all]   ->  build/FCP-DESY-<v>-Windows-x64-setup.exe, build/FCP-DESY-<v>-Linux-x64.tar.gz
 # Copyright (C) 2026 Feliciano Chiriaco - AGPL-3.0-only
 set -e
 cd "${0:A:h}/.."
-V=$(sed -n 's/.*kSissyVersion = "\([^"]*\)".*/\1/p' plugin/core/SissyCore.h | head -1); [[ -n $V ]] || V=1.0.0
+V=$(sed -n 's/.*kDesyVersion = "\([^"]*\)".*/\1/p' plugin/core/DesyCore.h | head -1); [[ -n $V ]] || V=1.0.1
 FD=../VIXER/FCP-FACTORY-app/dist
 NSIS=${NSIS:-$HOME/Library/Caches/electron-builder/nsis/nsis-3.0.4.1}
 python3 -I installer/readme-xplat.py >/dev/null
 WHAT=${1:-all}
 # --- Windows
 if [[ $WHAT != linux ]]; then
-W="build/win-x64/FCP SISSY.vst3"; FW=$FD/FCP-Factory-win-setup.exe
+W="build/win-x64/FCP DESY.vst3"; FW=$FD/FCP-Factory-win-setup.exe
 for f in "$W" "$FW"; do [[ -e $f ]] || { echo "manca $f"; exit 1; }; done
 T=$(mktemp -d "${TMPDIR:-/tmp}/hwin.XXXX")
 cp -R "$W" "$T/"; cp installer/win/*.txt "$T/"; cp LICENSE.txt "$T/"; cp "$FW" "$T/"
-OUTW=$PWD/build/FCP-SISSY-$V-Windows-x64-setup.exe
+OUTW=$PWD/build/FCP-DESY-$V-Windows-x64-setup.exe
 rm -f "$OUTW"
-NSISDIR="$NSIS" "$NSIS/mac/makensis" -V2 -DVERSION=$V -DSRC="$T" -DOUT="$OUTW" installer/win/sissy-setup.nsi
+NSISDIR="$NSIS" "$NSIS/mac/makensis" -V2 -DVERSION=$V -DSRC="$T" -DOUT="$OUTW" installer/win/desy-setup.nsi
 rm -rf "$T"
 echo "OK $OUTW ($(du -h "$OUTW" | cut -f1)) — non firmato (Beta)"
 fi
 # --- Linux
 if [[ $WHAT != win ]]; then
-L="build/linux-x64/FCP SISSY.vst3"; FL=$FD/FCP-Factory-linux-x86_64.AppImage
+L="build/linux-x64/FCP DESY.vst3"; FL=$FD/FCP-Factory-linux-x86_64.AppImage
 for f in "$L" "$FL"; do [[ -e $f ]] || { echo "manca $f"; exit 1; }; done
-N=FCP-SISSY-$V-Linux-x64
+N=FCP-DESY-$V-Linux-x64
 T=$(mktemp -d "${TMPDIR:-/tmp}/hlin.XXXX"); mkdir "$T/$N"
 cp -R "$L" "$T/$N/"; cp installer/linux/install.sh installer/linux/*.txt LICENSE.txt "$T/$N/"; cp "$FL" "$T/$N/"
 chmod 755 "$T/$N/"*.AppImage "$T/$N/install.sh"

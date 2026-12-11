@@ -3,14 +3,14 @@
 <plist version="1.0">
 <dict>
 	<key>CFBundleDevelopmentRegion</key><string>en</string>
-	<key>CFBundleExecutable</key><string>FCP SISSY</string>
-	<key>CFBundleIdentifier</key><string>it.felicianochiriaco.sissy.au</string>
-	<key>CFBundleName</key><string>FCP SISSY</string>
+	<key>CFBundleExecutable</key><string>FCP DESY</string>
+	<key>CFBundleIdentifier</key><string>it.felicianochiriaco.desy.au</string>
+	<key>CFBundleName</key><string>FCP DESY</string>
 	<key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
 	<key>CFBundlePackageType</key><string>BNDL</string>
 	<key>CFBundleSignature</key><string>????</string>
-	<key>CFBundleShortVersionString</key><string>1.0.0</string>
-	<key>CFBundleVersion</key><string>1.0.0</string>
+	<key>CFBundleShortVersionString</key><string>1.0.1</string>
+	<key>CFBundleVersion</key><string>1.0.1</string>
 	<key>LSMinimumSystemVersion</key><string>11.0</string>
 	<key>NSHumanReadableCopyright</key><string>FCP Plugins · Feliciano Chiriaco</string>
 	<key>AudioComponents</key>
@@ -19,10 +19,10 @@
 			<key>type</key><string>aufx</string>
 			<key>subtype</key><string>Siss</string>
 			<key>manufacturer</key><string>Fcpl</string>
-			<key>name</key><string>FCP Plugins: FCP SISSY</string>
+			<key>name</key><string>FCP Plugins: FCP DESY</string>
 			<key>description</key><string>De-esser for vocals</string>
 			<key>version</key><integer>65536</integer>
-			<key>factoryFunction</key><string>SissyAUFactory</string>
+			<key>factoryFunction</key><string>DesyAUFactory</string>
 			<key>sandboxSafe</key><true/>
 			<key>tags</key><array><string>Effects</string><string>EQ</string><string>Stereo</string></array>
 		</dict>

@@ -1,8 +1,8 @@
--- FCP SISSY: prova in REAPER. Mette il plugin (VST3 e poi AU) sulla voce di prova, imposta Target -6 dB,
+-- FCP DESY: prova in REAPER. Mette il plugin (VST3 e poi AU) sulla voce di prova, imposta Target -6 dB,
 -- renderizza in WAV 32 bit float e chiude REAPER. Uso: REAPER -newinst -nosplash -new tests/daw/reaper-render.lua
 -- Copyright (C) 2026 Feliciano Chiriaco - AGPL-3.0-only
 local dir = ({reaper.get_action_context()})[2]:match("^(.*)/")
-local src = os.getenv("SISSY_VOCE") or (dir .. "/../../ascolto/voce-prova.wav")
+local src = os.getenv("DESY_VOCE") or (dir .. "/../../ascolto/voce-prova.wav")
 local out = dir .. "/out"
 local log = io.open(out .. "/reaper-log.txt", "w")
 local function L(s) log:write(s .. "\n"); log:flush() end
@@ -47,8 +47,8 @@ local function run(kind, fxname, file)
   L(kind .. " render fatto")
   reaper.DeleteTrack(tr)
 end
-run("VST3", "VST3:FCP SISSY (FCP Plugins)", "reaper-vst3")
-run("AU", "AU:FCP SISSY (FCP Plugins)", "reaper-au")
+run("VST3", "VST3:FCP DESY (FCP Plugins)", "reaper-vst3")
+run("AU", "AU:FCP DESY (FCP Plugins)", "reaper-au")
 L("fine")
 log:close()
 reaper.Main_SaveProjectEx(0, out .. "/prova.rpp", 0) -- salvato: REAPER esce senza chiedere

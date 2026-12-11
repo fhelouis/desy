@@ -1,11 +1,11 @@
-# FCP SISSY
+# FCP DESY
 
-FCP SISSY, the de-esser for vocals by Feliciano Chiriaco Plugins (AU / VST3, Mac; Windows and Linux VST3 Beta): tames the esses without a lisp and without eating the t's. Lookahead detection, target level relative to the voice, the whole ess lowered like a fader, T Guard for t, k and p, Delta, up to 7.1.4. C++ engine, web interface.
+FCP DESY (called SISSY up to 1.0.0), the de-esser for vocals by Feliciano Chiriaco Plugins (AU / VST3, Mac; Windows and Linux VST3 Beta): tames the esses without a lisp and without eating the t's. Lookahead detection, target level relative to the voice, the whole ess lowered like a fader, T Guard for t, k and p, Delta, up to 7.1.4. C++ engine, web interface.
 
-Part of **Feliciano Chiriaco Plugins (FCP)** · https://felicianochiriaco.it/software-sissy.html · all FCP software: **FCP Factory** (https://felicianochiriaco.it/software-factory.html).
+Part of **Feliciano Chiriaco Plugins (FCP)** · https://felicianochiriaco.it/software-desy.html · all FCP software: **FCP Factory** (https://felicianochiriaco.it/software-factory.html).
 
 ## License
-GNU AGPL-3.0-only (see `LICENSE.txt`), with the additional terms of AGPL §7: visible attribution to Feliciano Chiriaco; the names and logos FCP and FCP SISSY are not licensed as trademarks.
+GNU AGPL-3.0-only (see `LICENSE.txt`), with the additional terms of AGPL §7: visible attribution to Feliciano Chiriaco; the names and logos FCP and FCP DESY are not licensed as trademarks.
 
 ## Notes
 - This repository contains the source code only, published without the private development history.
@@ -19,11 +19,13 @@ GNU AGPL-3.0-only (see `LICENSE.txt`), with the additional terms of AGPL §7: vi
 **Feliciano Chiriaco Plugins** · de-esser per la voce: taglia le esse senza renderle scialenghe (lisp) e senza
 mangiare le t. Licenza AGPL-3.0-only (`LICENSE.txt`). Latenza 12 ms, dichiarata all'host.
 
+Fino alla 1.0.0 si chiamava **FCP SISSY**: rinominato DESY l'11/12/2026 (in inglese "sissy" e' una parola offensiva). La 1.0.1 tiene gli stessi codici AU (`aufx Siss Fcpl`) e VST3, l'id `sissy` sul server (email, donazioni, sostenitori) e sposta da sola la cartella dei dati "FCP SISSY" in "FCP DESY": i progetti salvati con SISSY si aprono con DESY (provato in REAPER, VST3 e AU). Gli installer tolgono la vecchia SISSY.
+
 Stato (10/12/2026): **1.0.0 uscita** su Mac (AU e VST3, Apple Silicon e Intel) e, come Beta, su Windows e Linux (VST3).
 AU validato da `auval`; provato in REAPER (VST3 e AU, render identico alla riga di comando), Ableton Live 12 e Logic Pro
 (finestra, preset, DELTA, automazione, salva e riapri). Windows e Linux sono compilati dal Mac (Zig) e controllati
 (simboli esportati, dipendenze), ma **non sono ancora stati provati su un sistema vero**. Sito, FCP Factory, `Code.gs`
-(foglio "SW · SISSY"), Drive e manuali IT/EN fatti.
+(foglio "SW · DESY"), Drive e manuali IT/EN fatti.
 
 ## Il problema (misure su una voce rap di prova, 132 esse)
 
@@ -56,7 +58,7 @@ AU validato da `auval`; provato in REAPER (VST3 e AU, render identico alla riga 
    filtri). Ogni taglio per bande, anche con baricentro e livello sopra la vocale perfetti alle misure, e' stato
    giudicato peggio. Per questo Range parte da 5 dB e i preset per la voce non vanno oltre: le misure spettrali non
    prevedono il lisp, l'orecchio si'.
-6. Delta: si ascolta solo quello che SISSY toglie. In bypass (anche senza email) l'audio passa dal motore con la stessa
+6. Delta: si ascolta solo quello che DESY toglie. In bypass (anche senza email) l'audio passa dal motore con la stessa
    latenza: la compensazione della DAW non cambia mai.
 
 ## Comandi
@@ -74,20 +76,20 @@ AU validato da `auval`; provato in REAPER (VST3 e AU, render identico alla riga 
 | `mode` | Voice/Mix (Voice) | Voice per tracce voce, Mix per mix e master |
 | `delta`, `active`, `output` | | ascolto di cio' che viene tolto, A/B, uscita |
 
-## Misure: SISSY contro i de-esser del Mac, a taglio pari (`tools/aucompare/confronta.py`)
+## Misure: DESY contro i de-esser del Mac, a taglio pari (`tools/aucompare/confronta.py`)
 
 Attenzione: queste tabelle sono del motore precedente (taglio per bande) e misurano il baricentro, che alle prove
 d'ascolto non ha previsto il lisp. Da rifare con il motore attuale.
 
 Voce rap di prova (estratto di 40 s, 49 esse, 27 t dopo le esse). Ogni de-esser e' regolato da solo (bisezione sul comando
-principale) per abbassare le esse della stessa quantita'; misure di `sissy measure`, indipendente dal motore. Baricentro
+principale) per abbassare le esse della stessa quantita'; misure di `desy measure`, indipendente dal motore. Baricentro
 della s: se scende molto la s diventa "sh" (scialenga). Tabelle complete e file d'ascolto in `ascolto/confronto/`.
 
 Taglio forte, esse giu' di 9 dB (il caso "se la taglio troppo"):
 
 | | baricentro della s (mediana / peggiore) | t dopo le esse (peggiore / danneggiate oltre 2 dB) | acuti delle vocali |
 |---|---|---|---|
-| **SISSY** | **-1 / -353 Hz** | **-3,0 dB / 1 di 27** (in realta' l'inizio di un'altra s) | **0,00 dB** |
+| **DESY** | **-1 / -353 Hz** | **-3,0 dB / 1 di 27** (in realta' l'inizio di un'altra s) | **0,00 dB** |
 | FabFilter Pro-DS (wide) | -43 / -357 Hz | -8,1 dB / 3 | 0,00 dB |
 | FabFilter Pro-DS (split) | -236 / -697 Hz | -8,5 dB / 3 | 0,00 dB |
 | Eiosis E2Deesser | +381 / -175 Hz (schiarisce) | -7,8 dB / 4 | -0,02 dB |
@@ -97,49 +99,49 @@ Taglio forte, esse giu' di 9 dB (il caso "se la taglio troppo"):
 | Accusonus ERA De-Esser Pro | +146 / -1595 Hz | -8,0 dB / 8 | -0,25 dB |
 | PRECISION 1.5, SSL DeEss, SPL De-Esser, ERA De-Esser | non arrivano a 9 dB | | |
 
-Taglio medio, esse giu' di 6,5 dB: SISSY -6 / -270 Hz, t peggiore -1,7 dB (0 di 27); il migliore degli altri sulle t e'
+Taglio medio, esse giu' di 6,5 dB: DESY -6 / -270 Hz, t peggiore -1,7 dB (0 di 27); il migliore degli altri sulle t e'
 RX spectral (-1,1 dB) che pero' scurisce la s (-184 Hz) e le vocali (-0,6 dB); Pro-DS wide -37 / -284 Hz con t a -4,6 dB.
-Dove SISSY non e' primo: la s piu' forte dopo il taglio resta un po' piu' alta che con RX classic ed Eiosis (-11,5
-contro -13,8 dB sulla voce a 9 dB), perche' la misura conta come s anche un paio di scoppi di t/z che SISSY non tocca.
+Dove DESY non e' primo: la s piu' forte dopo il taglio resta un po' piu' alta che con RX classic ed Eiosis (-11,5
+contro -13,8 dB sulla voce a 9 dB), perche' la misura conta come s anche un paio di scoppi di t/z che DESY non tocca.
 IK T-RackS De Esser fuori dalla DAW restituisce solo silenzio: escluso.
 
 ## Uso
 
 ```
-make            # build/sissy
+make            # build/desy
 make test       # prove del motore
 make plugin-test
-make plugins    # build/plugins/FCP SISSY.component e .vst3
-build/sissy render IN.wav OUT.wav [--preset "Rap vocal"] [--target -4 ...] [--bits 24]
-build/sissy measure DRY.wav WET.wav
+make plugins    # build/plugins/FCP DESY.component e .vst3
+build/desy render IN.wav OUT.wav [--preset "Rap vocal"] [--target -4 ...] [--bits 24]
+build/desy measure DRY.wav WET.wav
 bash tests/daw/prova-mac.sh   # dal Terminale: installa, auval, render in REAPER (VST3 e AU) e confronto
 ```
 
 ## Preset
 
 Unica sorgente `presets.json` (9 preset in 3 gruppi: Rap, Voce, Mix e master). `make` lancia `tools/gen-presets.py`, che
-ne ricava `engine/include/sissy/Presets.h` e `ui/presets-data.js`. Preset dell'utente come in HOMER (file condiviso `presets`).
+ne ricava `engine/include/desy/Presets.h` e `ui/presets-data.js`. Preset dell'utente come in HOMER (file condiviso `presets`).
 
 ## Cartelle
 
-- `engine/` motore C++17 senza dipendenze (`Sissy.h/.cpp`, `Dsp.h`, `Presets.h`, `Wav.h/.cpp`)
-- `plugin/` AU (API C) e VST3 (SDK di PRECISION), nucleo comune `SissyCore`, email obbligatoria (`Account`, condivisa
+- `engine/` motore C++17 senza dipendenze (`Desy.h/.cpp`, `Dsp.h`, `Presets.h`, `Wav.h/.cpp`)
+- `plugin/` AU (API C) e VST3 (SDK di PRECISION), nucleo comune `DesyCore`, email obbligatoria (`Account`, condivisa
   con PRECISION e Factory)
-- `ui/` pannello compatto in colori pastello (rosa e azzurro) sull'impianto di HOMER; prova nel browser: configurazione `sissy-ui` in
+- `ui/` pannello compatto in colori pastello (rosa e azzurro) sull'impianto di HOMER; prova nel browser: configurazione `desy-ui` in
   `.claude/launch.json` (misure finte)
 - `installer/` pkg Mac, setup Windows (NSIS), tar.gz Linux, link di Drive (`drive-links.json`)
 - `docs/manuale/` manuale e guida rapida IT/EN (HTML -> PDF)
-- brand kit: `VIXER/brand/sissy/` (`python3 -I brand/sissy/genera-brand.py` da VIXER)
+- brand kit: `VIXER/brand/desy/` (`python3 -I brand/desy/genera-brand.py` da VIXER)
 
 ## Rilascio
 
 ```
-make pkg                                              # build/FCP-SISSY-1.0.0-AppleSilicon.pkg e -Intel.pkg (con FCP Factory)
+make pkg                                              # build/FCP-DESY-1.0.1-AppleSilicon.pkg e -Intel.pkg (con FCP Factory)
 ZIG=.../zig zsh tools/cross-build.sh all              # build/win-x64 e build/linux-x64
 NSIS=.../nsis zsh installer/build-xplat.sh all        # setup .exe e .tar.gz (con FCP Factory)
 electron docs/manuale/genera-pdf.js                   # manuali e guide rapide PDF (schermate: tools/screenshots.js)
 DRIVE_LINKS=$PWD/installer/drive-links.json python3 -I ../VIXER/FCP-FACTORY-app/scripts/pubblica-drive.py <chiave> <file>
-python3 -I tools/sito-sissy.py && python3 -I tools/factory-sissy.py   # sito-2.0 e FCP Factory (si possono rilanciare)
+python3 -I tools/sito-desy.py && python3 -I tools/factory-desy.py   # sito-2.0 e FCP Factory (si possono rilanciare)
 ```
 
 ## Da fare

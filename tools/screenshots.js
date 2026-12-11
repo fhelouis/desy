@@ -1,14 +1,14 @@
-// FCP SISSY - schermate dell'interfaccia per manuali, sito, Factory e annunci (IT ed EN), con le misure finte del pannello
+// FCP DESY - schermate dell'interfaccia per manuali, sito, Factory e annunci (IT ed EN), con le misure finte del pannello
 // (fuori dal plugin la grafica simula una voce: una esse ogni 0,8 s, a volte una t dopo).
-// Uso (dalla cartella SISSY):
-//   SISSY_LANGS=it SISSY_SHOTS=main,delta,stereo,wave,spectro,io,presets,email,about,help,small \
+// Uso (dalla cartella DESY):
+//   DESY_LANGS=it DESY_SHOTS=main,delta,stereo,wave,spectro,io,presets,email,about,help,small \
 //     ../VIXER/FCP-VIXER-app/node_modules/electron/dist/Electron.app/Contents/MacOS/Electron tools/screenshots.js docs/manuale/shots
 // Copyright (C) 2026 Feliciano Chiriaco - AGPL-3.0-only
 const { app, BrowserWindow } = require('electron');
 const path = require('path'), fs = require('fs');
 const out = path.resolve(process.argv[process.argv.length - 1]);
-const LANGS = (process.env.SISSY_LANGS || 'en').split(',');  // SISSY_LANGS=it,en
-const SHOTS = (process.env.SISSY_SHOTS || 'main').split(',');
+const LANGS = (process.env.DESY_LANGS || 'en').split(',');  // DESY_LANGS=it,en
+const SHOTS = (process.env.DESY_SHOTS || 'main').split(',');
 const W = 1116, HFULL = 661, HSMALL = 438;
 // stato per ogni schermata (dopo il preset di partenza)
 const STATE = {
@@ -34,7 +34,7 @@ app.whenReady().then(async () => {
   for (const lang of LANGS) {
     const w = new BrowserWindow({ width: W, height: HFULL, useContentSize: true, show: false, backgroundColor: '#f4eef4' });
     await w.loadURL(ui);
-    await w.webContents.executeJavaScript(`localStorage.setItem('sissy.email','demo@example.com'); localStorage.setItem('sissy.lang','${lang}'); sessionStorage.setItem('sissy.nag','1'); localStorage.setItem('sissy.ui', JSON.stringify({scope:true, scopeView:'sono', scopeSrc:'out'}));`);
+    await w.webContents.executeJavaScript(`localStorage.setItem('desy.email','demo@example.com'); localStorage.setItem('desy.lang','${lang}'); sessionStorage.setItem('desy.nag','1'); localStorage.setItem('desy.ui', JSON.stringify({scope:true, scopeView:'sono', scopeSrc:'out'}));`);
     await new Promise(r => { w.webContents.once('did-finish-load', r); w.webContents.reload(); });
     await wait(800);
     await w.webContents.executeJavaScript(`loadPreset(allPresets().find(p => p.name === 'Rap vocal hard esses')); void 0`);
@@ -44,7 +44,7 @@ app.whenReady().then(async () => {
       if (STATE[sh]) { await w.webContents.executeJavaScript(STATE[sh] + ' void 0'); await wait(sh.match(/stereo|wave|spectro|delta/) ? 2500 : 600); }
       if (!sh.match(/presets|email|about|io/)) await w.webContents.executeJavaScript(ESS);
       const img = await w.webContents.capturePage();
-      fs.writeFileSync(path.join(out, sh === 'main' ? `sissy-window-${lang}.jpg` : `sissy-${sh}-${lang}.jpg`), img.toJPEG(88));
+      fs.writeFileSync(path.join(out, sh === 'main' ? `desy-window-${lang}.jpg` : `desy-${sh}-${lang}.jpg`), img.toJPEG(88));
       console.log('ok', sh, lang);
       await w.webContents.executeJavaScript(RESET);
     }

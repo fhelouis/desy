@@ -1,28 +1,28 @@
-// FCP SISSY - email obbligatoria, finestra About (licenza e donazione) e finestra di sostegno.
+// FCP DESY - email obbligatoria, finestra About (licenza e donazione) e finestra di sostegno.
 // Stesso modello dell'ecosistema FCP (PRECISION extras.js / email.js): software libero AGPL-3.0, donazione suggerita
-// a MID SIDE APS (SISSY 10 €, tutti i software FCP 30 €); chi ha donato non vede piu' la finestra di sostegno.
-// Senza un'email valida SISSY non si usa (nel plugin: audio in bypass). Funzioni del ponte (WebEditor del plugin):
+// a MID SIDE APS (DESY 10 €, tutti i software FCP 30 €); chi ha donato non vede piu' la finestra di sostegno.
+// Senza un'email valida DESY non si usa (nel plugin: audio in bypass). Funzioni del ponte (WebEditor del plugin):
 //   H.account() -> {email, valid}   H.setAccount(email, lang) -> {ok, offline}   H.licensePost(obj) -> testo JSON
 //   H.openUrl(url)   H.info() -> {version}   H.nagState() -> gia' vista in questa sessione della DAW   H.nagDone()
 // Copyright (C) 2026 Feliciano Chiriaco - AGPL-3.0-only
 'use strict';
 const LIC_URL = 'https://script.google.com/macros/s/AKfycbzcNs9qtD67_cmCjNOPdhsZIZLbBZHByu_RTJFM9QLEScBsRMWdf1kpXIr1FefgTRA/exec';
-const SITE_URL = 'https://felicianochiriaco.it/software-sissy.html';
+const SITE_URL = 'https://felicianochiriaco.it/software-desy.html';
 const PRICE = 10, PRICE_ALL = 30, NAG_S = 8;
 // impronta SHA-256 dell'email dell'autore (la stessa di PRECISION): l'autore e' sempre licenziato
 const OWNER_H = 'b4addd78e48686c38d096d9bbe0eb2fe59643d9ff2ea73c2535a062d78a8405c';
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-let LIC = null, ACCOUNT = { email: '', valid: false }, VERSION = '1.0.0';
+let LIC = null, ACCOUNT = { email: '', valid: false }, VERSION = '1.0.1';
 
 // nel browser (prova senza plugin): stesse funzioni con localStorage
 const B = {
-  account: async () => H.account ? H.account() : { email: localStorage.getItem('sissy.email') || '', valid: !!localStorage.getItem('sissy.email') },
-  setAccount: async (e, l) => H.setAccount ? H.setAccount(e, l) : (localStorage.setItem('sissy.email', e), { ok: true, offline: true }),
+  account: async () => H.account ? H.account() : { email: localStorage.getItem('desy.email') || '', valid: !!localStorage.getItem('desy.email') },
+  setAccount: async (e, l) => H.setAccount ? H.setAccount(e, l) : (localStorage.setItem('desy.email', e), { ok: true, offline: true }),
   licensePost: async o => H.licensePost ? H.licensePost(o) : null,
   openUrl: u => H.openUrl ? H.openUrl(u) : window.open(u, '_blank'),
   info: async () => H.info ? H.info() : { version: VERSION },
-  nagState: async () => H.nagState ? H.nagState() : !!sessionStorage.getItem('sissy.nag'),
-  nagDone: () => H.nagDone ? H.nagDone() : sessionStorage.setItem('sissy.nag', '1'),
+  nagState: async () => H.nagState ? H.nagState() : !!sessionStorage.getItem('desy.nag'),
+  nagDone: () => H.nagDone ? H.nagDone() : sessionStorage.setItem('desy.nag', '1'),
 };
 
 function sha256(str) {
@@ -64,8 +64,8 @@ function showEmailGate({ cancelable = false, message = '' } = {}) {
   document.querySelector('.ovl.email')?.remove();
   return new Promise(done => {
     const d = overlay('email'), c = el('div', 'ncard');
-    c.innerHTML = `${screws()}<img class="nlogo" src="symbol.svg" alt=""><h2>${cancelable ? T('Change email', 'Cambia email') : T('Enter your email to use SISSY', 'Inserisci la tua email per usare SISSY')}</h2>
-      <p>${T('SISSY is free. To use it, enter your email address: you only need to do it once.', 'SISSY è gratuito. Per usarlo inserisci il tuo indirizzo email: basta farlo una volta.')}</p>
+    c.innerHTML = `${screws()}<img class="nlogo" src="symbol.svg" alt=""><h2>${cancelable ? T('Change email', 'Cambia email') : T('Enter your email to use DESY', 'Inserisci la tua email per usare DESY')}</h2>
+      <p>${T('DESY is free. To use it, enter your email address: you only need to do it once.', 'DESY è gratuito. Per usarlo inserisci il tuo indirizzo email: basta farlo una volta.')}</p>
       <div class="lrow"><input type="email" class="lem" autocomplete="email" placeholder="${T('Your email', 'La tua email')}" value="${esc(ACCOUNT.email || (LIC && LIC.email) || '')}">
         <button class="go">${T('Continue', 'Continua')}</button>${cancelable ? `<button class="ghost no">${T('Cancel', 'Annulla')}</button>` : ''}</div>
       <div class="lmsg${message ? ' bad' : ''}">${esc(message)}</div>
@@ -98,11 +98,12 @@ async function ensureAccount() {
 }
 
 // ---------------------------------------------------------------- licenza e donazione
+// 'sissy' = id del prodotto sul server e su PayPal (nome della 1.0.0): resta lo stesso, cosi' donazioni e sostenitori valgono ancora
 function donateURL(amount) {
   const em = LIC && LIC.email;
   return 'https://www.paypal.com/cgi-bin/webscr?cmd=_donations&business=' + encodeURIComponent('midsideaps' + '@' + 'gmail.com') + '&currency_code=EUR'
     + (amount ? '&amount=' + amount : '') + '&item_number=sissy'
-    + '&item_name=' + encodeURIComponent('Donation to MID SIDE APS for the SISSY project' + (em ? ' - ' + em : ''))
+    + '&item_name=' + encodeURIComponent('Donation to MID SIDE APS for the DESY project' + (em ? ' - ' + em : ''))
     + (em ? '&custom=' + encodeURIComponent(em) : '') + '&notify_url=' + encodeURIComponent(LIC_URL + '?ipn=1');
 }
 function licStatus() {
@@ -114,9 +115,9 @@ async function licCheck(email) {
   email = String(email || '').trim().toLowerCase();
   if (!EMAIL_RE.test(email)) return { ok: false, error: T('Invalid email address.', 'Indirizzo email non valido.') };
   if (ACCOUNT.email !== email) B.setAccount(email, IT ? 'it' : 'en').then(r => { if (r && r.ok) ACCOUNT = { email, valid: true }; }).catch(() => {});
-  if (isOwner(email)) { LIC = { email, licensed: true, owner: true, checked: new Date().toISOString() }; saveLic(); return { ok: true, msg: T('Welcome back, Feliciano: SISSY is licensed to you.', 'Bentornato, Feliciano: SISSY è licenziato a te.') }; }
+  if (isOwner(email)) { LIC = { email, licensed: true, owner: true, checked: new Date().toISOString() }; saveLic(); return { ok: true, msg: T('Welcome back, Feliciano: DESY is licensed to you.', 'Bentornato, Feliciano: DESY è licenziato a te.') }; }
   let j = null;
-  try { const t = await B.licensePost({ action: 'status', email, version: 'SISSY ' + VERSION }); j = t ? JSON.parse(t) : null; } catch (e) {}
+  try { const t = await B.licensePost({ action: 'status', email, product: 'sissy', version: 'DESY ' + VERSION }); j = t ? JSON.parse(t) : null; } catch (e) {}
   if (!j) return { ok: false, error: T('An internet connection is needed to check the donation (once).', 'Serve una connessione a internet per controllare la donazione (una volta sola).') };
   const ok = !!(j.ok && (j.donor || (Array.isArray(j.products) && j.products.includes('sissy'))));
   LIC = { email, licensed: ok, owner: false, checked: new Date().toISOString() }; saveLic();
@@ -124,13 +125,13 @@ async function licCheck(email) {
     : { ok: false, error: T('No donation found yet for this email: PayPal can take a few minutes. Donated with another email? Write to Feliciano.', 'Nessuna donazione trovata per questa email: PayPal può impiegare qualche minuto. Hai donato con un\'altra email? Scrivi a Feliciano.') };
 }
 
-// ---------------------------------------------------------------- About (clic sul logo SISSY)
+// ---------------------------------------------------------------- About (clic sul logo DESY)
 function showAbout() {
   document.querySelector('.ovl.about')?.remove();
   const d = overlay('about'), c = el('div', 'acard');
-  const man = IT ? 'FCP-SISSY_Manuale.pdf' : 'FCP-SISSY_Manual.pdf';
+  const man = IT ? 'FCP-DESY_Manuale.pdf' : 'FCP-DESY_Manual.pdf';
   c.innerHTML = `${screws()}<button class="x" title="${T('Close', 'Chiudi')}">✕</button>
-    <div class="ahead"><img class="nlogo" src="symbol.svg" alt=""><h2>${T('ABOUT SISSY', 'INFORMAZIONI SU SISSY')}</h2></div>
+    <div class="ahead"><img class="nlogo" src="symbol.svg" alt=""><h2>${T('ABOUT DESY', 'INFORMAZIONI SU DESY')}</h2></div>
     <table><tr><th>${T('Version', 'Versione')}</th><td>${esc(VERSION)}</td></tr>
     <tr><th>${T('License', 'Licenza')}</th><td>${T('Free and open source software · GNU AGPL-3.0. You may use it for commercial releases, study it, modify it and share it under the same license.',
       'Software libero e open source · GNU AGPL-3.0. Puoi usarlo per uscite commerciali, studiarlo, modificarlo e condividerlo con la stessa licenza.')}</td></tr>
@@ -139,8 +140,8 @@ function showAbout() {
     <div class="lrow"><input type="email" class="lem" placeholder="${T('Email of your donation', 'Email della tua donazione')}" value="${esc((LIC && LIC.email) || ACCOUNT.email || '')}"><button class="chk">${T('CHECK', 'CONTROLLA')}</button><button class="don">♥ ${PRICE} €</button></div>
     <div class="lmsg"></div>
     <div class="links"><a data-u="${SITE_URL}">${T('Website', 'Sito')}</a> · <a data-u="https://felicianochiriaco.it/doc/${man}">${T('Manual (PDF)', 'Manuale (PDF)')}</a> · <a data-u="${SITE_URL}#source">${T('Download the source code', 'Scarica il codice sorgente')}</a></div>
-    <p class="dim">© 2026 Feliciano Chiriaco — Feliciano Chiriaco Plugins · MID SIDE APS<br>${T('Third-party components: Steinberg VST3 SDK (MIT), Microsoft WebView2 SDK on Windows (BSD-3). SISSY is an original design: it is not affiliated with any other manufacturer.',
-      'Componenti di terze parti: Steinberg VST3 SDK (MIT), Microsoft WebView2 SDK su Windows (BSD-3). SISSY è un progetto originale e non è affiliato ad alcun altro produttore.')}</p>`;
+    <p class="dim">© 2026 Feliciano Chiriaco — Feliciano Chiriaco Plugins · MID SIDE APS<br>${T('Third-party components: Steinberg VST3 SDK (MIT), Microsoft WebView2 SDK on Windows (BSD-3). DESY is an original design: it is not affiliated with any other manufacturer.',
+      'Componenti di terze parti: Steinberg VST3 SDK (MIT), Microsoft WebView2 SDK su Windows (BSD-3). DESY è un progetto originale e non è affiliato ad alcun altro produttore.')}</p>`;
   d.append(c);
   const st = () => { c.querySelector('.lst').textContent = licStatus() + (LIC && LIC.email ? ' — ' + LIC.email : ''); };
   st();
@@ -165,13 +166,13 @@ function showAbout() {
 function showNag() {
   return new Promise(done => {
     const d = overlay('nag'), c = el('div', 'ncard');
-    c.innerHTML = `${screws()}<img class="nlogo" src="symbol.svg" alt=""><h2>${T('Thank you for using SISSY', 'Grazie per usare SISSY')}</h2>
-      <p>${T('SISSY is free and open source (AGPL-3.0). If it helps your music, support it with a donation to MID SIDE APS, the association that funds Feliciano Chiriaco Plugins.',
-        'SISSY è libero e open source (AGPL-3.0). Se ti aiuta con la tua musica, sostienilo con una donazione a MID SIDE APS, l\'associazione che finanzia Feliciano Chiriaco Plugins.')}</p>
-      <p><b>${T('Suggested donation: 10 €.', 'Donazione suggerita: 10 €.')}</b> ${T('All FCP software (VIXER, FLUID, PRECISION, SISSY and the others): 30 € in all.', 'Tutti i software FCP (VIXER, FLUID, PRECISION, SISSY e gli altri): 30 € in tutto.')}</p>
-      <p class="nfree">${T("SISSY is free and works completely. If you haven't donated, this window only asks you to wait 8 seconds each time you open your DAW.", 'SISSY è gratuito e funziona completamente. Se non hai donato, questa finestra ti chiede solo di aspettare 8 secondi ogni volta che apri la DAW.')}</p>
+    c.innerHTML = `${screws()}<img class="nlogo" src="symbol.svg" alt=""><h2>${T('Thank you for using DESY', 'Grazie per usare DESY')}</h2>
+      <p>${T('DESY is free and open source (AGPL-3.0). If it helps your music, support it with a donation to MID SIDE APS, the association that funds Feliciano Chiriaco Plugins.',
+        'DESY è libero e open source (AGPL-3.0). Se ti aiuta con la tua musica, sostienilo con una donazione a MID SIDE APS, l\'associazione che finanzia Feliciano Chiriaco Plugins.')}</p>
+      <p><b>${T('Suggested donation: 10 €.', 'Donazione suggerita: 10 €.')}</b> ${T('All FCP software (VIXER, FLUID, PRECISION, DESY and the others): 30 € in all.', 'Tutti i software FCP (VIXER, FLUID, PRECISION, DESY e gli altri): 30 € in tutto.')}</p>
+      <p class="nfree">${T("DESY is free and works completely. If you haven't donated, this window only asks you to wait 8 seconds each time you open your DAW.", 'DESY è gratuito e funziona completamente. Se non hai donato, questa finestra ti chiede solo di aspettare 8 secondi ogni volta che apri la DAW.')}</p>
       <div class="ncount"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19" class="nbg"/><circle cx="22" cy="22" r="19" class="nfg"/></svg><b>${NAG_S}</b></div>
-      <div class="nbtns"><button class="don">♥ ${PRICE} € · SISSY</button><button class="ghost all">♥ ${PRICE_ALL} € · ${T('All FCP', 'Tutto FCP')}</button><button class="ghost oth">${T('Another amount', 'Altro importo')}</button><button class="go" hidden>${T('Continue', 'Continua')}</button></div>
+      <div class="nbtns"><button class="don">♥ ${PRICE} € · DESY</button><button class="ghost all">♥ ${PRICE_ALL} € · ${T('All FCP', 'Tutto FCP')}</button><button class="ghost oth">${T('Another amount', 'Altro importo')}</button><button class="go" hidden>${T('Continue', 'Continua')}</button></div>
       <div class="nfoot">${T('With a donation of at least 10 € (same email you enter in About) this window no longer appears.', 'Con una donazione di almeno 10 € (con la stessa email che inserisci in Informazioni) questa finestra non compare più.')} <a class="lnk">${T('Already donated?', 'Hai già donato?')}</a></div>`;
     d.append(c);
     c.querySelector('.don').onclick = () => B.openUrl(donateURL(PRICE));
@@ -196,9 +197,9 @@ function showNag() {
 (async () => {
   try { const t = await store('license'); if (t) LIC = JSON.parse(t); } catch (e) {}
   if (LIC && LIC.email && isOwner(LIC.email)) { LIC.licensed = true; LIC.owner = true; }
-  try { const i = await B.info(); if (i && i.version) { VERSION = i.version; document.getElementById('ver').textContent = 'SISSY ' + VERSION.replace(/\.0$/, ''); } } catch (e) {}
+  try { const i = await B.info(); if (i && i.version) { VERSION = i.version; document.getElementById('ver').textContent = 'DESY ' + VERSION.replace(/\.0$/, ''); } } catch (e) {}
   const brand = document.querySelector('.brand');
-  brand.style.cursor = 'pointer'; brand.title = T('About SISSY', 'Informazioni su SISSY');
+  brand.style.cursor = 'pointer'; brand.title = T('About DESY', 'Informazioni su DESY');
   brand.onclick = showAbout;
   await ensureAccount();
   if (!(LIC && LIC.email) && isOwner(ACCOUNT.email)) { LIC = { email: ACCOUNT.email, licensed: true, owner: true, checked: new Date().toISOString() }; saveLic(); }

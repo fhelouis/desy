@@ -1,6 +1,6 @@
-// FCP SISSY - email obbligatoria (plugin AU/VST3), dal codice di FCP PRECISION.
-// Per usare SISSY serve un'email: si salva in un file condiviso da app e plugin
-// (~/Library/Application Support/FCP SISSY/account.json) e si registra sul server FCP
+// FCP DESY - email obbligatoria (plugin AU/VST3), dal codice di FCP PRECISION.
+// Per usare DESY serve un'email: si salva in un file condiviso da app e plugin
+// (~/Library/Application Support/FCP DESY/account.json) e si registra sul server FCP
 // (lista dei contatti per gli aggiornamenti). Senza un'email valida il plugin lascia passare l'audio
 // senza elaborarlo e l'interfaccia mostra solo la richiesta dell'email.
 // Senza internet l'email viene accettata lo stesso (controllo locale) e la registrazione si ritenta
@@ -9,7 +9,7 @@
 #include <functional>
 #include <string>
 
-namespace sissy {
+namespace desy {
 namespace account {
 
 // Indirizzo del server (Google Apps Script dell'ecosistema FCP); FCP_REGISTER_URL lo sostituisce (prove).
@@ -20,8 +20,8 @@ std::string registerUrl();
 std::string normalize(const std::string& email);
 bool validEmail(const std::string& email);
 
-// Cartella dei file condivisi: FCP_SISSY_DIR se impostata (prove), altrimenti
-// macOS ~/Library/Application Support/FCP SISSY, Windows %APPDATA%\FCP SISSY, Linux ~/.config/FCP SISSY
+// Cartella dei file condivisi: FCP_DESY_DIR se impostata (prove), altrimenti
+// macOS ~/Library/Application Support/FCP DESY, Windows %APPDATA%\FCP DESY, Linux ~/.config/FCP DESY
 std::string dir();
 std::string filePath();  // dir()/account.json
 
@@ -67,4 +67,4 @@ Reply submit(const std::string& email, const std::string& versionTag, const std:
 Reply registerSaved(const std::string& versionTag, double timeoutSec = 5);
 
 }  // namespace account
-}  // namespace sissy
+}  // namespace desy

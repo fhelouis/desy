@@ -1,6 +1,6 @@
 #!/bin/bash
-# FCP SISSY: compila, installa i plugin nel Mac, li fa validare da macOS (auval) e crea gli installer .pkg.
-# Va lanciato dal Terminale (fuori dal sandbox di Claude):  bash "SISSY/installer/installa-e-prova.sh"
+# FCP DESY: compila, installa i plugin nel Mac, li fa validare da macOS (auval) e crea gli installer .pkg.
+# Va lanciato dal Terminale (fuori dal sandbox di Claude):  bash "DESY/installer/installa-e-prova.sh"
 set -euo pipefail
 cd "$(dirname "$0")/.."
 make plugins plugin-test

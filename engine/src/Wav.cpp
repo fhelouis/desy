@@ -1,6 +1,6 @@
-// FCP SISSY - WAV multicanale (vedi Wav.h)
+// FCP DESY - WAV multicanale (vedi Wav.h)
 // Copyright (C) 2026 Feliciano Chiriaco - AGPL-3.0-only (vedi LICENSE.txt)
-#include "sissy/Wav.h"
+#include "desy/Wav.h"
 
 #include <algorithm>
 #include <cmath>
@@ -8,7 +8,7 @@
 #include <fstream>
 #include <random>
 
-namespace sissy {
+namespace desy {
 
 static uint32_t rd32(const unsigned char* p) { return uint32_t(p[0]) | uint32_t(p[1]) << 8 | uint32_t(p[2]) << 16 | uint32_t(p[3]) << 24; }
 static uint16_t rd16(const unsigned char* p) { return uint16_t(p[0] | p[1] << 8); }
@@ -116,4 +116,4 @@ bool writeWav(const std::string& path, const WavData& in, int bits, std::string&
     return bool(f);
 }
 
-}  // namespace sissy
+}  // namespace desy

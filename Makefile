@@ -1,5 +1,5 @@
-# FCP SISSY
-#   make          build/sissy (riga di comando)
+# FCP DESY
+#   make          build/desy (riga di comando)
 #   make test     prove del motore
 #   make clean
 
@@ -14,28 +14,28 @@ CXXFLAGS := $(ARCHS) $(MINOS) -O2 -Wall -Wextra -std=c++17 -Iengine/include
 BUILD    := build
 
 ENGINE_SRC := $(wildcard engine/src/*.cpp)
-ENGINE_HDR := $(wildcard engine/include/sissy/*.h)
+ENGINE_HDR := $(wildcard engine/include/desy/*.h)
 
 .PHONY: all test clean presets
 
-all: presets $(BUILD)/sissy
+all: presets $(BUILD)/desy
 
-# preset di fabbrica: presets.json -> engine/include/sissy/Presets.h e ui/presets-data.js
-presets: engine/include/sissy/Presets.h ui/presets-data.js
-engine/include/sissy/Presets.h ui/presets-data.js: presets.json tools/gen-presets.py engine/src/Sissy.cpp
+# preset di fabbrica: presets.json -> engine/include/desy/Presets.h e ui/presets-data.js
+presets: engine/include/desy/Presets.h ui/presets-data.js
+engine/include/desy/Presets.h ui/presets-data.js: presets.json tools/gen-presets.py engine/src/Desy.cpp
 	python3 -I tools/gen-presets.py
 
 $(BUILD):
 	mkdir -p $(BUILD)
 
-$(BUILD)/sissy: tools/sissy.cpp $(ENGINE_SRC) $(ENGINE_HDR) | $(BUILD)
-	$(CXX) $(CXXFLAGS) -o $@ tools/sissy.cpp $(ENGINE_SRC)
+$(BUILD)/desy: tools/desy.cpp $(ENGINE_SRC) $(ENGINE_HDR) | $(BUILD)
+	$(CXX) $(CXXFLAGS) -o $@ tools/desy.cpp $(ENGINE_SRC)
 
-$(BUILD)/sissy_test: tests/sissy_test.cpp $(ENGINE_SRC) $(ENGINE_HDR) | $(BUILD)
-	$(CXX) $(CXXFLAGS) -o $@ tests/sissy_test.cpp $(ENGINE_SRC)
+$(BUILD)/desy_test: tests/desy_test.cpp $(ENGINE_SRC) $(ENGINE_HDR) | $(BUILD)
+	$(CXX) $(CXXFLAGS) -o $@ tests/desy_test.cpp $(ENGINE_SRC)
 
-test: presets $(BUILD)/sissy_test
-	./$(BUILD)/sissy_test
+test: presets $(BUILD)/desy_test
+	./$(BUILD)/desy_test
 
 clean:
 	rm -rf $(BUILD)

@@ -3,14 +3,14 @@
 <plist version="1.0">
 <dict>
 	<key>CFBundleDevelopmentRegion</key><string>en</string>
-	<key>CFBundleExecutable</key><string>FCP SISSY</string>
-	<key>CFBundleIdentifier</key><string>it.felicianochiriaco.sissy.vst3</string>
-	<key>CFBundleName</key><string>FCP SISSY</string>
+	<key>CFBundleExecutable</key><string>FCP DESY</string>
+	<key>CFBundleIdentifier</key><string>it.felicianochiriaco.desy.vst3</string>
+	<key>CFBundleName</key><string>FCP DESY</string>
 	<key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
 	<key>CFBundlePackageType</key><string>BNDL</string>
 	<key>CFBundleSignature</key><string>????</string>
-	<key>CFBundleShortVersionString</key><string>1.0.0</string>
-	<key>CFBundleVersion</key><string>1.0.0</string>
+	<key>CFBundleShortVersionString</key><string>1.0.1</string>
+	<key>CFBundleVersion</key><string>1.0.1</string>
 	<key>LSMinimumSystemVersion</key><string>11.0</string>
 	<key>NSHumanReadableCopyright</key><string>FCP Plugins · Feliciano Chiriaco</string>
 </dict>

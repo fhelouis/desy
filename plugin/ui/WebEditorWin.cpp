@@ -1,5 +1,5 @@
-// FCP SISSY - finestra del plugin su Windows (dal codice di FCP PRECISION): l'interfaccia HTML (ui/) in un WebView2 (componente web
-// di Windows 10/11; SDK con licenza BSD-3, third_party/webview2), collegata al nucleo (SissyCore) come WebEditor.mm sul Mac.
+// FCP DESY - finestra del plugin su Windows (dal codice di FCP PRECISION): l'interfaccia HTML (ui/) in un WebView2 (componente web
+// di Windows 10/11; SDK con licenza BSD-3, third_party/webview2), collegata al nucleo (DesyCore) come WebEditor.mm sul Mac.
 // Copyright (C) 2026 Feliciano Chiriaco - AGPL-3.0-only
 // WebView2Loader.dll sta in Contents/Resources del bundle e si carica dal suo percorso completo.
 #ifdef _WIN32
@@ -25,14 +25,14 @@
 #include "WebEditor.h"
 #include "../core/Account.h"
 #include "../core/Http.h"
-#include "../core/SissyCore.h"
-#include "sissy/Json.h"
-#include "sissy/Platform.h"
+#include "../core/DesyCore.h"
+#include "desy/Json.h"
+#include "desy/Platform.h"
 
-using sissy::SissyCore;
-using sissy::JsonValue;
-using sissy::JsonWriter;
-namespace platform = sissy::platform;
+using desy::DesyCore;
+using desy::JsonValue;
+using desy::JsonWriter;
+namespace platform = desy::platform;
 
 namespace {
 
@@ -42,7 +42,7 @@ const char* const kMessagesUrl = "https://felicianochiriaco.it/factory/messages.
 bool gNagShown = false;  // finestra di sostegno: una volta per processo della DAW
 
 const UINT kMsgTask = WM_APP + 41;
-const wchar_t* const kClass = L"FCPSissyEditorVST3";
+const wchar_t* const kClass = L"FCPDesyEditorVST3";
 
 std::wstring widen(const std::string& s) { return platform::fsPath(s).wstring(); }
 std::string narrow(const wchar_t* w) {
@@ -53,7 +53,7 @@ std::string narrow(const wchar_t* w) {
     return s;
 }
 
-// Ponte JavaScript: stessa forma di window.sissy in WebEditor.mm (Mac).
+// Ponte JavaScript: stessa forma di window.desy in WebEditor.mm (Mac).
 const char* const kBridgeJs = R"JS((() => {
   const wv = window.chrome.webview;
   const ls = [], pend = new Map();
@@ -65,7 +65,7 @@ const char* const kBridgeJs = R"JS((() => {
     else if (m && m.__ev !== undefined) window.__pe(m.__ev);
   });
   const call = (kind, data) => new Promise(res => { const id = ++seq; pend.set(id, res); wv.postMessage({ id, kind, data: data == null ? '' : String(data) }); });
-  window.sissy = {
+  window.desy = {
     plugin: true,
     send: cmd => call('send', JSON.stringify(cmd)),
     info: () => call('version').then(v => ({ plugin: true, version: v })),
@@ -113,7 +113,7 @@ using CtlDone = Cb<ICoreWebView2CreateCoreWebView2ControllerCompletedHandler,
 using MsgIn = Cb<ICoreWebView2WebMessageReceivedEventHandler, &IID_ICoreWebView2WebMessageReceivedEventHandler,
                  ICoreWebView2*, ICoreWebView2WebMessageReceivedEventArgs*>;
 
-using Link = std::shared_ptr<SissyCore::UiLink>;
+using Link = std::shared_ptr<DesyCore::UiLink>;
 
 // Stato condiviso con i thread di lavoro e con il nucleo: resta valido finche' qualcuno lo usa,
 // hwnd diventa nullptr quando la finestra si chiude.
@@ -160,7 +160,7 @@ std::string q(const std::string& s) { return JsonWriter::quote(s); }
 
 std::string storePath(const std::string& name) {
     if (name != "lang" && name != "license" && name != "presets" && name != "msgseen") return std::string();
-    const std::string d = sissy::account::dir();
+    const std::string d = desy::account::dir();
     if (d.empty()) return std::string();
     platform::makeDirs(d);
     return d + "/" + name + ".json";
@@ -207,7 +207,7 @@ void onMessage(Editor* e, const std::string& json) {
         std::thread([sh, e, id, post, data] {
             std::string body;
             int code = 0;
-            bool ok = sissy::net::request(post ? "POST" : "GET", post ? kLicenseUrl : kMessagesUrl, data, post ? 10 : 6,
+            bool ok = desy::net::request(post ? "POST" : "GET", post ? kLicenseUrl : kMessagesUrl, data, post ? 10 : 6,
                                               body, &code);
             if (!post) ok = ok && code == 200;
             std::string v = ok ? q(body) : std::string("null");
@@ -221,9 +221,9 @@ void onMessage(Editor* e, const std::string& json) {
         return;
     }
     if (kind == "accountGet") {  // email obbligatoria: rilegge account.json (anche se inserita nell'app)
-        sissy::account::refresh();
-        sissy::account::Data a = sissy::account::load();
-        bool ok = sissy::account::validEmail(a.email);
+        desy::account::refresh();
+        desy::account::Data a = desy::account::load();
+        bool ok = desy::account::validEmail(a.email);
         std::string j = std::string("{\"email\":") + q(ok ? a.email : std::string()) + ",\"valid\":" + (ok ? "true" : "false") + "}";
         reply(e, id, q(j));
         return;
@@ -241,9 +241,9 @@ void onMessage(Editor* e, const std::string& json) {
             tag = link->core ? link->core->versionTag() : std::string("plugin");
         }
         std::thread([sh, e, id, email, tag, lang] {
-            sissy::account::Reply r = sissy::account::submit(email, tag, lang);
-            std::string t = r == sissy::account::Reply::Ok ? "{\"ok\":true}"
-                          : r == sissy::account::Reply::InvalidEmail ? "{\"ok\":false,\"error\":\"invalid_email\"}"
+            desy::account::Reply r = desy::account::submit(email, tag, lang);
+            std::string t = r == desy::account::Reply::Ok ? "{\"ok\":true}"
+                          : r == desy::account::Reply::InvalidEmail ? "{\"ok\":false,\"error\":\"invalid_email\"}"
                           : "{\"ok\":true,\"offline\":true}";
             postTask(sh, [e, id, t] { reply(e, id, q(t)); });
         }).detach();
@@ -262,7 +262,7 @@ void onMessage(Editor* e, const std::string& json) {
     if (kind == "nagDone") { gNagShown = true; reply(e, id, "null"); return; }
 
     std::lock_guard<std::mutex> g(link->m);
-    SissyCore* core = link->core;
+    DesyCore* core = link->core;
     if (!core) { reply(e, id, "null"); return; }
     if (kind == "ready") {
         std::weak_ptr<Shared> ws = sh;
@@ -317,7 +317,7 @@ LRESULT CALLBACK wndProc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp) {
             SetTextColor(dc, RGB(230, 225, 220));
             InflateRect(&r, -40, -40);
             DrawTextW(dc,
-                      L"FCP SISSY\n\nThis window needs the web component of Windows, which is missing or too old.\n"
+                      L"FCP DESY\n\nThis window needs the web component of Windows, which is missing or too old.\n"
                       L"Update Windows, then close and reopen the plug-in window.\n\n"
                       L"The audio and the controls of your DAW keep working.",
                       -1, &r, DT_CENTER | DT_WORDBREAK);
@@ -371,7 +371,7 @@ void startWebView(Editor* e) {
     CreateEnvFn create = loaderEntry();
     if (!create) { fail(e); return; }
     // cartella dei dati del componente web: la cartella della DAW (Program Files) non e' scrivibile
-    std::string data = sissy::account::dir() + "/WebView2";
+    std::string data = desy::account::dir() + "/WebView2";
     platform::makeDirs(data);
     auto alive = e->alive;
     HRESULT hr = create(nullptr, widen(data).c_str(), nullptr, new EnvDone([e, alive](HRESULT r, ICoreWebView2Environment* env) -> HRESULT {
@@ -415,10 +415,10 @@ void startWebView(Editor* e) {
             e->web->AddScriptToExecuteOnDocumentCreated(widen(kBridgeJs).c_str(), nullptr);
             ICoreWebView2_3* w3 = nullptr;
             if (FAILED(e->web->QueryInterface(IID_ICoreWebView2_3, (void**)&w3)) || !w3) { fail(e); return S_OK; }
-            w3->SetVirtualHostNameToFolderMapping(L"sissy.ui", widen(e->uiDir).c_str(),
+            w3->SetVirtualHostNameToFolderMapping(L"desy.ui", widen(e->uiDir).c_str(),
                                                   COREWEBVIEW2_HOST_RESOURCE_ACCESS_KIND_DENY_CORS);
             w3->Release();
-            e->web->Navigate(L"https://sissy.ui/index.html");
+            e->web->Navigate(L"https://desy.ui/index.html");
             return S_OK;
         }));
     }));
@@ -427,7 +427,7 @@ void startWebView(Editor* e) {
 
 }  // namespace
 
-void* sissyCreateEditor(SissyCore* core, const char* uiDir, double width, double height) {
+void* desyCreateEditor(DesyCore* core, const char* uiDir, double width, double height) {
     auto* e = new Editor;
     e->link = core->uiLink();
     e->uiDir = uiDir ? uiDir : "";
@@ -436,11 +436,11 @@ void* sissyCreateEditor(SissyCore* core, const char* uiDir, double width, double
     return e;
 }
 
-void sissyAttachEditor(void* v, void* parent) {
+void desyAttachEditor(void* v, void* parent) {
     auto* e = static_cast<Editor*>(v);
     if (!e || !parent || e->hwnd) return;
     registerClass();
-    e->hwnd = CreateWindowExW(0, kClass, L"FCP SISSY", WS_CHILD | WS_VISIBLE | WS_CLIPCHILDREN, 0, 0, e->w, e->h,
+    e->hwnd = CreateWindowExW(0, kClass, L"FCP DESY", WS_CHILD | WS_VISIBLE | WS_CLIPCHILDREN, 0, 0, e->w, e->h,
                               (HWND)parent, nullptr, thisModule(), nullptr);
     if (!e->hwnd) return;
     SetWindowLongPtrW(e->hwnd, GWLP_USERDATA, (LONG_PTR)e);
@@ -451,7 +451,7 @@ void sissyAttachEditor(void* v, void* parent) {
     startWebView(e);
 }
 
-void sissyResizeEditor(void* v, double width, double height) {
+void desyResizeEditor(void* v, double width, double height) {
     auto* e = static_cast<Editor*>(v);
     if (!e) return;
     e->w = int(width);
@@ -459,7 +459,7 @@ void sissyResizeEditor(void* v, double width, double height) {
     if (e->hwnd) SetWindowPos(e->hwnd, nullptr, 0, 0, e->w, e->h, SWP_NOZORDER | SWP_NOACTIVATE | SWP_NOMOVE);
 }
 
-void sissyReleaseEditor(void* v) {
+void desyReleaseEditor(void* v) {
     auto* e = static_cast<Editor*>(v);
     if (!e) return;
     e->alive->store(false);
@@ -485,9 +485,9 @@ void sissyReleaseEditor(void* v) {
     delete e;
 }
 
-const char* sissyUiDir() {
+const char* desyUiDir() {
     static std::string dir = [] {
-        std::string m = platform::modulePath((const void*)&wndProc);  // .../Contents/x86_64-win/FCP SISSY.vst3
+        std::string m = platform::modulePath((const void*)&wndProc);  // .../Contents/x86_64-win/FCP DESY.vst3
         return m.empty() ? std::string() : platform::dirOf(m) + "/../Resources/ui";
     }();
     return dir.c_str();

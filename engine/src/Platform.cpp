@@ -1,5 +1,5 @@
-// FCP SISSY - copiato da FCP PRECISION (stesso autore, AGPL-3.0-only)
-#include "sissy/Platform.h"
+// FCP DESY - copiato da FCP PRECISION (stesso autore, AGPL-3.0-only)
+#include "desy/Platform.h"
 
 #include <cstdlib>
 #include <system_error>
@@ -18,7 +18,7 @@
 #include <unistd.h>
 #endif
 
-namespace sissy {
+namespace desy {
 namespace platform {
 
 #if defined(_WIN32)
@@ -94,21 +94,34 @@ std::string modulePath(const void* addr) {
 #endif
 }
 
+// Fino alla 1.0.0 il plugin si chiamava FCP SISSY: la sua cartella (email, preset, lingua) diventa quella di DESY
+// al primo avvio. Se non si puo' spostare si continua a usare quella vecchia, cosi' non si perde niente.
+static std::string withLegacy(const std::string& base) {
+    if (base.empty()) return base;
+    const std::string nu = base + "/FCP DESY", old = base + "/FCP SISSY";
+    std::error_code ec;
+    if (!std::filesystem::exists(fsPath(nu), ec) && std::filesystem::is_directory(fsPath(old), ec)) {
+        std::filesystem::rename(fsPath(old), fsPath(nu), ec);
+        if (ec) return old;
+    }
+    return nu;
+}
+
 std::string dataDir() {
-    if (const char* o = std::getenv("FCP_SISSY_DIR")) if (*o) return o;
+    if (const char* o = std::getenv("FCP_DESY_DIR")) if (*o) return o;
 #if defined(_WIN32)
     const wchar_t* a = _wgetenv(L"APPDATA");
-    return a && *a ? slashes(narrow(a)) + "/FCP SISSY" : std::string();
+    return a && *a ? withLegacy(slashes(narrow(a))) : std::string();
 #elif defined(__APPLE__)
     const char* h = std::getenv("HOME");
-    return std::string(h ? h : "") + "/Library/Application Support/FCP SISSY";
+    return withLegacy(std::string(h ? h : "") + "/Library/Application Support");
 #else
     const char* x = std::getenv("XDG_CONFIG_HOME");
-    if (x && *x) return std::string(x) + "/FCP SISSY";
+    if (x && *x) return withLegacy(std::string(x));
     const char* h = std::getenv("HOME");
-    return std::string(h ? h : "") + "/.config/FCP SISSY";
+    return withLegacy(std::string(h ? h : "") + "/.config");
 #endif
 }
 
 }  // namespace platform
-}  // namespace sissy
+}  // namespace desy

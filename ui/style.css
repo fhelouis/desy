@@ -1,4 +1,4 @@
-/* FCP SISSY - pannello in stile hardware vintage (alluminio spazzolato, incisioni, manopole nere, levette, LED).
+/* FCP DESY - pannello in stile hardware vintage (alluminio spazzolato, incisioni, manopole nere, levette, LED).
    Il rack e' disegnato a 1240 x 600 e si scala sempre per stare intero nella finestra (niente tagli).
    Copyright (C) 2026 Feliciano Chiriaco - AGPL-3.0-only */
 :root {
@@ -148,7 +148,7 @@ footer { position: absolute; left: 0; right: 0; bottom: 0; height: 26px; display
 .tiny.lang b { font-weight: 700; color: #7a7e84; } .tiny.lang b.on { color: #1b1c1f; }
 .tiny.on { color: var(--glow); background: #1b1c1f; box-shadow: inset 0 1px 3px #000; text-shadow: 0 0 6px rgba(47,212,168,.7); }
 
-/* unita' SISSY SCOPE: schermo a fosfori ambra */
+/* unita' DESY SCOPE: schermo a fosfori ambra */
 .scctl { position: absolute; left: 18px; top: 8px; width: 150px; display: flex; flex-direction: column; align-items: center; }
 .sctitle { font: 800 13px "Helvetica Neue", Arial; letter-spacing: .3em; color: var(--engrave); text-shadow: 0 1px 0 rgba(255,255,255,.55); }
 .sctitle b { font-weight: 300; margin-left: .4em; }
@@ -242,7 +242,7 @@ footer { position: absolute; left: 0; right: 0; bottom: 0; height: 26px; display
 .menu.io .mi.dis { opacity: .45; cursor: default; }
 .menu.io .mi.dis:hover { background: none; color: inherit; }
 
-/* ---------------------------------------------------------------- SISSY, la principessa: pannello pastello rosa e celeste
+/* ---------------------------------------------------------------- DESY: pannello pastello rosa e celeste
    laccato, orecchie lilla, manopole perla con gonna rosa-celeste, scritte prugna, LED rosa (S) e celeste (T), display
    prugna (palette del brand kit: Rosa #F4A9C8, Lilla #C9B6EE, Celeste #9ED3F2, Perla #FFF7FA, Oro chiaro #F1CF86,
    Prugna #3D2E4F) */
@@ -293,7 +293,7 @@ header { border-bottom: 1px solid rgba(201,182,238,.9); box-shadow: 0 1px 0 rgba
 .foot button, .chip { color: #3d2e4f; }
 
 /* ---------------------------------------------------------------- layout compatto (10/12/2026): niente spazi vuoti.
-   Unita' SISSY 1240 x 404 (testata 60, manopole 166, riga bassa 152, piede 26), SCOPE 1240 x 196. */
+   Unita' DESY 1240 x 404 (testata 60, manopole 166, riga bassa 152, piede 26), SCOPE 1240 x 196. */
 #rack { height: 608px; } #rack.noscope { height: 404px; }
 #u1 { height: 404px; } #u2 { top: 412px; height: 196px; }
 header { height: 60px; }

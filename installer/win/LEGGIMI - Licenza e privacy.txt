@@ -1,7 +1,7 @@
-﻿FCP SISSY 1.0 · Licenza e privacy
-=================================
+﻿FCP DESY 1.0 · Licenza e privacy
+================================
 
-FCP SISSY e' un de-esser per la voce: abbassa le esse troppo forti senza renderle scialenghe
+FCP DESY e' un de-esser per la voce: abbassa le esse troppo forti senza renderle scialenghe
 e senza mangiare le t che vengono dopo. Riconosce ogni esse con 8 ms di anticipo, protegge gli
 scoppi di t, k e p (T Guard), porta le esse a un livello obiettivo rispetto alla voce (Target),
 abbassa tutta la esse come un fader (senza cambiarne il colore) e limita il taglio con Range.
@@ -13,15 +13,15 @@ C:\Program Files\Common Files\VST3, la cartella comune che tutte le DAW controll
 (Ableton Live, REAPER, Cubase, Studio One, FL Studio, Bitwig...). Poi fai ripetere la ricerca dei plugin.
 Alla fine il setup propone di installare anche FCP Factory: l'app gratuita per scaricare e aggiornare
 tutti i software FCP, i manuali, le patch e i tutorial. Il suo installer (FCP-Factory-win-setup.exe)
-resta anche in C:\Program Files\FCP SISSY, accanto a questo file, per installarlo piu' tardi.
+resta anche in C:\Program Files\FCP DESY, accanto a questo file, per installarlo piu' tardi.
 Il setup non e' firmato (Beta). Se Windows dice "PC protetto da Windows":
 clic su "Ulteriori informazioni" > "Esegui comunque".
 La finestra del plugin usa il componente web di Windows 10 e 11 (WebView2), gia' presente
 sulla maggior parte dei computer. Se la finestra resta vuota, aggiorna Windows: l'audio funziona lo stesso.
-Per togliere SISSY: Impostazioni > App > FCP SISSY > Disinstalla.
+Per togliere DESY: Impostazioni > App > FCP DESY > Disinstalla.
 
 LICENZA
-FCP SISSY e' software libero e open source, distribuito con la GNU Affero General Public
+FCP DESY e' software libero e open source, distribuito con la GNU Affero General Public
 License versione 3 (AGPL-3.0-only). Testo completo: LICENSE.txt dentro il plugin
 (Contents/Resources) e https://www.gnu.org/licenses/agpl-3.0.html.
 Puoi usarlo per qualsiasi scopo, anche per uscite commerciali, senza limiti di tempo e senza
@@ -47,4 +47,4 @@ Mailing list: puoi disiscriverti in ogni momento con il link in fondo a ogni ema
 I tuoi diritti: puoi chiedere di vedere, correggere o cancellare i tuoi dati scrivendo al
 contatto qui sopra. Senza internet il software funziona lo stesso e invia l'email piu' tardi.
 
-(c) 2026 Feliciano Chiriaco Plugins · https://felicianochiriaco.it/software-sissy.html
+(c) 2026 Feliciano Chiriaco Plugins · https://felicianochiriaco.it/software-desy.html

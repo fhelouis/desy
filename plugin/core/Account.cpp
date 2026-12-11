@@ -1,4 +1,4 @@
-// FCP SISSY - email obbligatoria, dal codice di FCP PRECISION (stesso autore). AGPL-3.0-only
+// FCP DESY - email obbligatoria, dal codice di FCP PRECISION (stesso autore). AGPL-3.0-only
 #include "Account.h"
 
 #include <atomic>
@@ -15,10 +15,10 @@
 #include <filesystem>
 #include <system_error>
 
-#include "sissy/Json.h"
-#include "sissy/Platform.h"
+#include "desy/Json.h"
+#include "desy/Platform.h"
 
-namespace sissy {
+namespace desy {
 namespace account {
 
 const char* const kDefaultUrl =
@@ -61,8 +61,8 @@ bool validEmail(const std::string& e) {
 }
 
 // ---------- file condiviso
-// macOS ~/Library/Application Support/FCP SISSY, Windows %APPDATA%\FCP SISSY, Linux ~/.config/FCP SISSY
-// (FCP_SISSY_DIR nelle prove): vedi platform::dataDir
+// macOS ~/Library/Application Support/FCP DESY, Windows %APPDATA%\FCP DESY, Linux ~/.config/FCP DESY
+// (FCP_DESY_DIR nelle prove): vedi platform::dataDir
 std::string dir() { return platform::dataDir(); }
 
 std::string filePath() { return dir() + "/account.json"; }
@@ -80,7 +80,7 @@ Data load() {
     JsonValue v;
     std::string err, t = readFile(filePath());
     if (t.empty()) {
-        // primo avvio di SISSY: se l'email c'e' gia' in un altro software FCP la si riusa, da registrare per SISSY.
+        // primo avvio di DESY: se l'email c'e' gia' in un altro software FCP la si riusa, da registrare per DESY.
         // FCP PRECISION (account.json) e FCP Factory (factory.json, incluso in ogni installer e con l'email obbligatoria):
         // su Linux il plugin non ha finestra e l'email arriva solo da qui.
         for (const char* other : {"/FCP PRECISION/account.json", "/FCP Factory/factory.json"}) {
@@ -162,6 +162,7 @@ std::string prefsLang() {  // lang.json: il testo "it" o "en" salvato dall'inter
 
 std::string registerBody(const std::string& email, const std::string& device, const std::string& version,
                          const std::string& os, const std::string& lang) {
+    // "sissy": id del prodotto sul server (registrazioni, donazioni, sostenitori) dal nome della 1.0.0, non cambia
     return std::string("{\"action\":\"register\",\"product\":\"sissy\",\"email\":") + JsonWriter::quote(email) +
            ",\"device\":" + JsonWriter::quote(device) + ",\"version\":" + JsonWriter::quote(version) +
            ",\"os\":" + JsonWriter::quote(os) + ",\"lang\":" + JsonWriter::quote(lang == "it" ? "it" : "en") + "}";
@@ -263,4 +264,4 @@ void startupOnce(const std::string& versionTag) {
 }
 
 }  // namespace account
-}  // namespace sissy
+}  // namespace desy

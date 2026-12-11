@@ -1,4 +1,4 @@
-// FCP SISSY (dal codice di FCP PRECISION) - HTTPS su Linux con libcurl (licenza curl, tipo MIT), caricata a runtime: il plugin si carica anche
+// FCP DESY (dal codice di FCP PRECISION) - HTTPS su Linux con libcurl (licenza curl, tipo MIT), caricata a runtime: il plugin si carica anche
 // Copyright (C) 2026 Feliciano Chiriaco - AGPL-3.0-only
 // dove libcurl manca (allora la registrazione resta in sospeso e si ritenta, come senza rete).
 #if !defined(_WIN32) && !defined(__APPLE__)
@@ -10,7 +10,7 @@
 #include "Account.h"
 #include "Http.h"
 
-namespace sissy {
+namespace desy {
 namespace net {
 
 namespace {
@@ -77,7 +77,7 @@ bool request(const char* method, const std::string& url, const std::string& body
     a.setopt(c, CURLOPT_NOSIGNAL, 1L);
     a.setopt(c, CURLOPT_FOLLOWLOCATION, 1L);
     a.setopt(c, CURLOPT_TIMEOUT_MS, long(timeoutSec * 1000));
-    a.setopt(c, CURLOPT_USERAGENT, "FCP SISSY");
+    a.setopt(c, CURLOPT_USERAGENT, "FCP DESY");
     a.setopt(c, CURLOPT_WRITEFUNCTION, &onData);
     a.setopt(c, CURLOPT_WRITEDATA, &reply);
     if (std::string(method) == "POST") {
@@ -98,14 +98,14 @@ bool request(const char* method, const std::string& url, const std::string& body
 }
 
 }  // namespace net
-}  // namespace sissy
+}  // namespace desy
 
 namespace {
 struct InstallTransport {
     InstallTransport() {
-        sissy::account::setTransport([](const std::string& url, const std::string& body, double t, std::string& reply) {
+        desy::account::setTransport([](const std::string& url, const std::string& body, double t, std::string& reply) {
             int code = 0;
-            return sissy::net::request("POST", url, body, t, reply, &code) && code >= 200 && code < 400;
+            return desy::net::request("POST", url, body, t, reply, &code) && code >= 200 && code < 400;
         });
     }
 };

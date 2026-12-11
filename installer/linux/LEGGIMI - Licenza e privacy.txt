@@ -1,7 +1,7 @@
-FCP SISSY 1.0 · Licenza e privacy
-=================================
+FCP DESY 1.0 · Licenza e privacy
+================================
 
-FCP SISSY e' un de-esser per la voce: abbassa le esse troppo forti senza renderle scialenghe
+FCP DESY e' un de-esser per la voce: abbassa le esse troppo forti senza renderle scialenghe
 e senza mangiare le t che vengono dopo. Riconosce ogni esse con 8 ms di anticipo, protegge gli
 scoppi di t, k e p (T Guard), porta le esse a un livello obiettivo rispetto alla voce (Target),
 abbassa tutta la esse come un fader (senza cambiarne il colore) e limita il taglio con Range.
@@ -13,7 +13,7 @@ cartella estratta lancia:  ./install.sh
 Copia il plugin VST3 in ~/.vst3 (la cartella che REAPER, Bitwig, Ardour e le altre DAW controllano).
 Non scrive niente fuori dalla tua cartella home. Per toglierlo:  ./install.sh --uninstall
 Su Linux il plugin mostra i controlli della DAW (tutti i parametri, automatizzabili); la finestra
-di SISSY arriva in una prossima versione.
+di DESY arriva in una prossima versione.
 LA TUA EMAIL SU LINUX: il plugin non ha una finestra per scriverla, quindi usa l'email che hai dato
 a FCP Factory (o a FCP PRECISION). Avvia una volta FCP Factory e inserisci l'email: nella stessa
 cartella c'e' FCP-Factory-linux-x86_64.AppImage (clic destro > Proprieta' > Permessi >
@@ -22,7 +22,7 @@ il plugin lascia passare l'audio senza toccarlo. Su alcune distribuzioni serve l
 (Ubuntu/Debian: sudo apt install libfuse2).
 
 LICENZA
-FCP SISSY e' software libero e open source, distribuito con la GNU Affero General Public
+FCP DESY e' software libero e open source, distribuito con la GNU Affero General Public
 License versione 3 (AGPL-3.0-only). Testo completo: LICENSE.txt dentro il plugin
 (Contents/Resources) e https://www.gnu.org/licenses/agpl-3.0.html.
 Puoi usarlo per qualsiasi scopo, anche per uscite commerciali, senza limiti di tempo e senza
@@ -48,4 +48,4 @@ Mailing list: puoi disiscriverti in ogni momento con il link in fondo a ogni ema
 I tuoi diritti: puoi chiedere di vedere, correggere o cancellare i tuoi dati scrivendo al
 contatto qui sopra. Senza internet il software funziona lo stesso e invia l'email piu' tardi.
 
-(c) 2026 Feliciano Chiriaco Plugins · https://felicianochiriaco.it/software-sissy.html
+(c) 2026 Feliciano Chiriaco Plugins · https://felicianochiriaco.it/software-desy.html

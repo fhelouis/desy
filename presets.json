@@ -1,5 +1,5 @@
 {
-  "_": "FCP SISSY - preset di fabbrica (unica sorgente). tools/gen-presets.py ne ricava engine/include/sissy/Presets.h e ui/presets-data.js. fc: true = nel menu Feliciano Chiriaco. Valori non scritti = valori di partenza.",
+  "_": "FCP DESY - preset di fabbrica (unica sorgente). tools/gen-presets.py ne ricava engine/include/desy/Presets.h e ui/presets-data.js. fc: true = nel menu Feliciano Chiriaco. Valori non scritti = valori di partenza.",
   "groups": [
     { "name": ["Rap", "Rap"], "items": [
       { "fc": true, "name": "Rap vocal", "d": ["Strong esses tamed, t and k untouched, no lisp", "Esse forti domate, t e k intatte, niente lisp"],

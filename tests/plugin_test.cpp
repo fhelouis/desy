@@ -1,4 +1,4 @@
-// FCP SISSY - prove del nucleo del plugin: ordine dei canali in ingresso/uscita, stato, audio senza email.
+// FCP DESY - prove del nucleo del plugin: ordine dei canali in ingresso/uscita, stato, audio senza email.
 // Copyright (C) 2026 Feliciano Chiriaco - AGPL-3.0-only
 #include <cmath>
 #include <cstdio>
@@ -8,9 +8,9 @@
 #include <vector>
 
 #include "../plugin/core/Account.h"
-#include "../plugin/core/SissyCore.h"
+#include "../plugin/core/DesyCore.h"
 
-using namespace sissy;
+using namespace desy;
 static int fails = 0;
 static void check(bool ok, const char* what, double v = 0) {
     std::printf("%-5s %-62s %g\n", ok ? "ok" : "FAIL", what, v);
@@ -34,7 +34,7 @@ static std::vector<std::vector<float>> noise(int ch, int n, unsigned seed) {
     }
     return b;
 }
-static void run(SissyCore& h, std::vector<std::vector<float>>& io, int block = 480) {
+static void run(DesyCore& h, std::vector<std::vector<float>>& io, int block = 480) {
     const int ch = int(io.size()), n = int(io[0].size());
     std::vector<const float*> in(static_cast<size_t>(ch)); std::vector<float*> out(static_cast<size_t>(ch));
     for (int p = 0; p < n; p += block) {
@@ -48,17 +48,17 @@ static double maxDiff(const std::vector<float>& a, const std::vector<float>& b, 
 }
 
 int main() {
-    std::string t = std::string(getenv("TMPDIR") ? getenv("TMPDIR") : "/tmp") + "/sissy-plugin-test-XXXXXX";
+    std::string t = std::string(getenv("TMPDIR") ? getenv("TMPDIR") : "/tmp") + "/desy-plugin-test-XXXXXX";
     std::vector<char> tmpl(t.begin(), t.end()); tmpl.push_back(0);
     const char* dir = mkdtemp(tmpl.data());
-    setenv("FCP_SISSY_DIR", dir, 1);
+    setenv("FCP_DESY_DIR", dir, 1);
     setenv("FCP_REGISTER_URL", "http://127.0.0.1:9/exec", 1);
-    std::printf("FCP SISSY - prove del nucleo del plugin\n");
+    std::printf("FCP DESY - prove del nucleo del plugin\n");
     const int N = 48000;
     // 1. senza email: passa identico
     {
         account::refresh();
-        SissyCore h("TEST");
+        DesyCore h("TEST");
         h.prepare(48000, 480, 2);
         h.handle("{\"type\":\"set\",\"id\":\"target\",\"value\":-6}");
         auto b = noise(2, N, 1), ref = b;
@@ -70,7 +70,7 @@ int main() {
     account::save(d); account::refresh();
     // 2. con email: elabora come il motore
     {
-        SissyCore h("TEST");  // come nella DAW: parametri del progetto prima di prepare
+        DesyCore h("TEST");  // come nella DAW: parametri del progetto prima di prepare
         h.handle("{\"type\":\"set\",\"id\":\"target\",\"value\":-6}");
         h.prepare(48000, 480, 2);
         auto b = noise(2, N, 2), e = b, dry = b;
@@ -83,7 +83,7 @@ int main() {
     }
     // 3. 5.1 in ordine Film in ingresso, SMPTE in uscita
     {
-        SissyCore h("TEST");
+        DesyCore h("TEST");
         h.handle("{\"type\":\"set\",\"id\":\"target\",\"value\":-8}");
         h.prepare(48000, 480, 6);
         h.handle("{\"type\":\"order\",\"in\":\"film\",\"out\":\"smpte\"}");
@@ -100,7 +100,7 @@ int main() {
         double m = 0; for (int k = 0; k < 6; ++k) m = std::max(m, maxDiff(film[size_t(k)], e[size_t(k)], L));
         check(m < 1e-6, "5.1 Film in -> SMPTE out: canali al posto giusto", m);
         // ritorno: SMPTE in, DTS out
-        SissyCore g("TEST");
+        DesyCore g("TEST");
         g.handle("{\"type\":\"set\",\"id\":\"target\",\"value\":-8}");
         g.prepare(48000, 480, 6);
         g.handle("{\"type\":\"order\",\"in\":\"smpte\",\"out\":\"dts\"}");
@@ -112,12 +112,12 @@ int main() {
         // 3. stato: salva e ricarica
         h.handle("{\"type\":\"ui\",\"data\":{\"slot\":2,\"preset\":\"Rap vocal\",\"scope\":false}}");
         const std::string st = h.saveState();
-        SissyCore k("TEST");
+        DesyCore k("TEST");
         check(k.loadState(st) && k.param(pTarget) == -8 && k.inOrder() == kOrderFilm && k.saveState() == st, "stato salvato e ricaricato uguale");
     }
     // 4. 7.1.4 e 16 canali discreti: niente NaN
     for (int ch : {12, 16}) {
-        SissyCore h("TEST");
+        DesyCore h("TEST");
         h.prepare(96000, 256, ch);
         h.handle("{\"type\":\"set\",\"id\":\"target\",\"value\":-30}");
         h.handle("{\"type\":\"set\",\"id\":\"range\",\"value\":24}");

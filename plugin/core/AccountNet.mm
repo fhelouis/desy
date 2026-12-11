@@ -1,4 +1,4 @@
-// FCP SISSY - trasporto HTTP della registrazione dell'email (NSURLSession), solo per i plugin sul Mac.
+// FCP DESY - trasporto HTTP della registrazione dell'email (NSURLSession), solo per i plugin sul Mac.
 // Viene chiamato da un thread a parte (mai dal thread audio ne' dal thread principale): aspetta la risposta
 // al massimo timeoutSec secondi. Nessuna classe Objective-C: niente conflitti fra AU e VST3 nella stessa DAW.
 #import <Foundation/Foundation.h>
@@ -7,7 +7,7 @@
 
 #include "Account.h"
 
-static bool sissyHttpPost(const std::string& url, const std::string& body, double timeoutSec, std::string& reply) {
+static bool desyHttpPost(const std::string& url, const std::string& body, double timeoutSec, std::string& reply) {
     @autoreleasepool {
         NSURL* u = [NSURL URLWithString:[NSString stringWithUTF8String:url.c_str()]];
         if (!u || !([u.scheme isEqualToString:@"https"] || [u.scheme isEqualToString:@"http"])) return false;
@@ -47,7 +47,7 @@ static bool sissyHttpPost(const std::string& url, const std::string& body, doubl
 // impostato al caricamento del bundle, prima di qualsiasi istanza del plugin
 namespace {
 struct InstallTransport {
-    InstallTransport() { sissy::account::setTransport(sissyHttpPost); }
+    InstallTransport() { desy::account::setTransport(desyHttpPost); }
 };
 InstallTransport gInstallTransport;
 }  // namespace

@@ -1,18 +1,18 @@
-# FCP SISSY - plugin AU e VST3 (incluso dal Makefile principale), dal Makefile di FCP PRECISION
-#   make plugins          build/plugins/FCP SISSY.component e FCP SISSY.vst3
+# FCP DESY - plugin AU e VST3 (incluso dal Makefile principale), dal Makefile di FCP PRECISION
+#   make plugins          build/plugins/FCP DESY.component e FCP DESY.vst3
 #   make install-plugins  copia in ~/Library/Audio/Plug-Ins (Components e VST3)
 #   make plugin-test      prove del nucleo e dell'AU dal bundle (+ validatore VST3 se c'e')
 
 VST3SDK   := ../PRECISION/third_party/vst3sdk
 PLUG_OUT  := $(BUILD)/plugins
 PLUG_OBJ  := $(BUILD)/obj
-AU_BUNDLE := $(PLUG_OUT)/FCP SISSY.component
-VST_BUNDLE:= $(PLUG_OUT)/FCP SISSY.vst3
+AU_BUNDLE := $(PLUG_OUT)/FCP DESY.component
+VST_BUNDLE:= $(PLUG_OUT)/FCP DESY.vst3
 PLUG_CXX  := $(CXX) $(ARCHS) $(MINOS) -O2 -std=c++17 -fvisibility=hidden -Iengine/include
 PLUG_FW   := -framework AudioToolbox -framework AudioUnit -framework CoreAudio -framework CoreFoundation -framework Cocoa -framework WebKit
 UI_FILES  := ui/index.html ui/style.css ui/app.js ui/about.js ui/scope.js ui/presets-data.js ui/logo-engraved.svg ui/logo.svg ui/symbol.svg
-CORE_SRC  := plugin/core/SissyCore.cpp plugin/core/Account.cpp
-CORE_HDR  := plugin/core/SissyCore.h plugin/core/Account.h plugin/ui/WebEditor.h $(ENGINE_HDR)
+CORE_SRC  := plugin/core/DesyCore.cpp plugin/core/Account.cpp
+CORE_HDR  := plugin/core/DesyCore.h plugin/core/Account.h plugin/ui/WebEditor.h $(ENGINE_HDR)
 
 SDK_SRC := \
   $(VST3SDK)/base/source/baseiids.cpp $(VST3SDK)/base/source/fbuffer.cpp $(VST3SDK)/base/source/fdebug.cpp \
@@ -45,28 +45,28 @@ $(PLUG_OBJ)/vst3sdk/%.o: $(VST3SDK)/%.cpp
 $(PLUG_OBJ)/engine/%.o: engine/src/%.cpp $(ENGINE_HDR)
 	@mkdir -p "$(dir $@)"
 	$(PLUG_CXX) -Wall -Wextra -c "$<" -o "$@"
-$(PLUG_OBJ)/core.o: plugin/core/SissyCore.cpp $(CORE_HDR)
+$(PLUG_OBJ)/core.o: plugin/core/DesyCore.cpp $(CORE_HDR)
 	@mkdir -p "$(dir $@)"
-	$(PLUG_CXX) -Wall -Wextra -c plugin/core/SissyCore.cpp -o "$@"
+	$(PLUG_CXX) -Wall -Wextra -c plugin/core/DesyCore.cpp -o "$@"
 $(PLUG_OBJ)/account.o: plugin/core/Account.cpp plugin/core/Account.h $(ENGINE_HDR)
 	@mkdir -p "$(dir $@)"
 	$(PLUG_CXX) -Wall -Wextra -c plugin/core/Account.cpp -o "$@"
 $(PLUG_OBJ)/account-net.o: plugin/core/AccountNet.mm plugin/core/Account.h
 	@mkdir -p "$(dir $@)"
 	$(PLUG_CXX) -fobjc-arc -Wall -c plugin/core/AccountNet.mm -o "$@"
-$(PLUG_OBJ)/au/SissyAU.o: plugin/au/SissyAU.cpp plugin/au/SissyAU.h $(CORE_HDR)
+$(PLUG_OBJ)/au/DesyAU.o: plugin/au/DesyAU.cpp plugin/au/DesyAU.h $(CORE_HDR)
 	@mkdir -p "$(dir $@)"
 	$(PLUG_CXX) -Wall -Wextra -Wno-unused-parameter -c "$<" -o "$@"
-$(PLUG_OBJ)/au/SissyAUView.o: plugin/au/SissyAUView.mm plugin/au/SissyAU.h $(CORE_HDR)
+$(PLUG_OBJ)/au/DesyAUView.o: plugin/au/DesyAUView.mm plugin/au/DesyAU.h $(CORE_HDR)
 	@mkdir -p "$(dir $@)"
 	$(PLUG_CXX) -fobjc-arc -Wall -c "$<" -o "$@"
 $(PLUG_OBJ)/ui-au.o: plugin/ui/WebEditor.mm $(CORE_HDR)
 	@mkdir -p "$(dir $@)"
-	$(PLUG_CXX) -fobjc-arc -Wall -DSISSY_UI_SUFFIX=_AU -c "$<" -o "$@"
+	$(PLUG_CXX) -fobjc-arc -Wall -DDESY_UI_SUFFIX=_AU -c "$<" -o "$@"
 $(PLUG_OBJ)/ui-vst3.o: plugin/ui/WebEditor.mm $(CORE_HDR)
 	@mkdir -p "$(dir $@)"
-	$(PLUG_CXX) -fobjc-arc -Wall -DSISSY_UI_SUFFIX=_VST3 -c "$<" -o "$@"
-$(PLUG_OBJ)/vst3/SissyVST3.o: plugin/vst3/SissyVST3.cpp $(CORE_HDR)
+	$(PLUG_CXX) -fobjc-arc -Wall -DDESY_UI_SUFFIX=_VST3 -c "$<" -o "$@"
+$(PLUG_OBJ)/vst3/DesyVST3.o: plugin/vst3/DesyVST3.cpp $(CORE_HDR)
 	@mkdir -p "$(dir $@)"
 	$(PLUG_CXX) $(SDK_FLAGS) -c "$<" -o "$@"
 
@@ -76,30 +76,31 @@ define plug_resources
 	cp LICENSE.txt "$(1)/Contents/Resources/LICENSE.txt"
 endef
 
-AU_OBJ := $(PLUG_OBJ)/au/SissyAU.o $(PLUG_OBJ)/au/SissyAUView.o $(PLUG_OBJ)/ui-au.o $(PLUG_OBJ)/core.o $(PLUG_OBJ)/account.o $(PLUG_OBJ)/account-net.o $(ENGINE_OBJ)
+AU_OBJ := $(PLUG_OBJ)/au/DesyAU.o $(PLUG_OBJ)/au/DesyAUView.o $(PLUG_OBJ)/ui-au.o $(PLUG_OBJ)/core.o $(PLUG_OBJ)/account.o $(PLUG_OBJ)/account-net.o $(ENGINE_OBJ)
 $(PLUG_OUT)/au.stamp: $(AU_OBJ) plugin/au/Info.plist plugin/au/exports.txt $(UI_FILES)
 	@mkdir -p "$(AU_BUNDLE)/Contents/MacOS"
 	cp plugin/au/Info.plist "$(AU_BUNDLE)/Contents/Info.plist"
 	printf 'BNDL????' > "$(AU_BUNDLE)/Contents/PkgInfo"
 	$(call plug_resources,$(AU_BUNDLE))
-	$(PLUG_CXX) -bundle -o "$(AU_BUNDLE)/Contents/MacOS/FCP SISSY" $(AU_OBJ) $(PLUG_FW) -exported_symbols_list plugin/au/exports.txt
+	$(PLUG_CXX) -bundle -o "$(AU_BUNDLE)/Contents/MacOS/FCP DESY" $(AU_OBJ) $(PLUG_FW) -exported_symbols_list plugin/au/exports.txt
 	codesign --force --sign - "$(AU_BUNDLE)"
 	touch $@
 
-VST_OBJ := $(PLUG_OBJ)/vst3/SissyVST3.o $(PLUG_OBJ)/ui-vst3.o $(PLUG_OBJ)/core.o $(PLUG_OBJ)/account.o $(PLUG_OBJ)/account-net.o $(ENGINE_OBJ) $(SDK_OBJ)
+VST_OBJ := $(PLUG_OBJ)/vst3/DesyVST3.o $(PLUG_OBJ)/ui-vst3.o $(PLUG_OBJ)/core.o $(PLUG_OBJ)/account.o $(PLUG_OBJ)/account-net.o $(ENGINE_OBJ) $(SDK_OBJ)
 $(PLUG_OUT)/vst3.stamp: $(VST_OBJ) plugin/vst3/Info.plist $(UI_FILES)
 	@mkdir -p "$(VST_BUNDLE)/Contents/MacOS"
 	cp plugin/vst3/Info.plist "$(VST_BUNDLE)/Contents/Info.plist"
 	printf 'BNDL????' > "$(VST_BUNDLE)/Contents/PkgInfo"
 	$(call plug_resources,$(VST_BUNDLE))
 	cp $(VST3SDK)/LICENSE.txt "$(VST_BUNDLE)/Contents/Resources/LICENSE-VST3SDK.txt"
-	$(PLUG_CXX) -bundle -o "$(VST_BUNDLE)/Contents/MacOS/FCP SISSY" $(VST_OBJ) $(PLUG_FW) -exported_symbols_list $(VST3SDK)/public.sdk/source/main/macexport.exp
+	$(PLUG_CXX) -bundle -o "$(VST_BUNDLE)/Contents/MacOS/FCP DESY" $(VST_OBJ) $(PLUG_FW) -exported_symbols_list $(VST3SDK)/public.sdk/source/main/macexport.exp
 	codesign --force --sign - "$(VST_BUNDLE)"
 	touch $@
 
 install-plugins: plugins
 	mkdir -p "$(HOME)/Library/Audio/Plug-Ins/Components" "$(HOME)/Library/Audio/Plug-Ins/VST3"
-	rm -rf "$(HOME)/Library/Audio/Plug-Ins/Components/FCP SISSY.component" "$(HOME)/Library/Audio/Plug-Ins/VST3/FCP SISSY.vst3"
+	rm -rf "$(HOME)/Library/Audio/Plug-Ins/Components/FCP DESY.component" "$(HOME)/Library/Audio/Plug-Ins/VST3/FCP DESY.vst3"
+	rm -rf "$(HOME)/Library/Audio/Plug-Ins/Components/FCP SISSY.component" "$(HOME)/Library/Audio/Plug-Ins/VST3/FCP SISSY.vst3"  # nome fino alla 1.0.0
 	cp -R "$(AU_BUNDLE)" "$(HOME)/Library/Audio/Plug-Ins/Components/"
 	cp -R "$(VST_BUNDLE)" "$(HOME)/Library/Audio/Plug-Ins/VST3/"
 	killall -9 AudioComponentRegistrar 2>/dev/null || true
@@ -113,4 +114,4 @@ plugin-test: $(BUILD)/plugin_test
 # installer .pkg (Apple Silicon e Intel) con plugin, leggimi e FCP Factory
 .PHONY: pkg
 pkg: plugins
-	installer/build-pkg.sh $(shell sed -n 's/.*kSissyVersion "\(.*\)".*/\1/p' plugin/core/SissyCore.h)
+	installer/build-pkg.sh $(shell sed -n 's/.*kDesyVersion "\(.*\)".*/\1/p' plugin/core/DesyCore.h)
