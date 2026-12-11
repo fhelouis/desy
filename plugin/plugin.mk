@@ -100,7 +100,7 @@ $(PLUG_OUT)/vst3.stamp: $(VST_OBJ) plugin/vst3/Info.plist $(UI_FILES)
 install-plugins: plugins
 	mkdir -p "$(HOME)/Library/Audio/Plug-Ins/Components" "$(HOME)/Library/Audio/Plug-Ins/VST3"
 	rm -rf "$(HOME)/Library/Audio/Plug-Ins/Components/FCP DESY.component" "$(HOME)/Library/Audio/Plug-Ins/VST3/FCP DESY.vst3"
-	rm -rf "$(HOME)/Library/Audio/Plug-Ins/Components/FCP SISSY.component" "$(HOME)/Library/Audio/Plug-Ins/VST3/FCP SISSY.vst3"  # nome fino alla 1.0.0
+	rm -rf "$(HOME)/Library/Audio/Plug-Ins/Components/FCP SISSY.component" "$(HOME)/Library/Audio/Plug-Ins/VST3/FCP SISSY.vst3"  # la 1.0.0
 	cp -R "$(AU_BUNDLE)" "$(HOME)/Library/Audio/Plug-Ins/Components/"
 	cp -R "$(VST_BUNDLE)" "$(HOME)/Library/Audio/Plug-Ins/VST3/"
 	killall -9 AudioComponentRegistrar 2>/dev/null || true

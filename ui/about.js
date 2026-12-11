@@ -98,7 +98,7 @@ async function ensureAccount() {
 }
 
 // ---------------------------------------------------------------- licenza e donazione
-// 'sissy' = id del prodotto sul server e su PayPal (nome della 1.0.0): resta lo stesso, cosi' donazioni e sostenitori valgono ancora
+// id del prodotto sul server e su PayPal dalla 1.0.0: resta lo stesso, cosi' donazioni e sostenitori valgono ancora
 function donateURL(amount) {
   const em = LIC && LIC.email;
   return 'https://www.paypal.com/cgi-bin/webscr?cmd=_donations&business=' + encodeURIComponent('midsideaps' + '@' + 'gmail.com') + '&currency_code=EUR'

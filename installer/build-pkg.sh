@@ -27,7 +27,7 @@ for X in "$B/root/Library/Audio/Plug-Ins/Components/FCP DESY.component" "$B/root
 done
 cat > "$B/scripts/postinstall" <<'EOS'
 #!/bin/bash
-# fino alla 1.0.0 il plugin si chiamava FCP SISSY (stessi codici AU e VST3): si toglie, se no le DAW vedono due plugin uguali
+# la 1.0.0 (nome precedente, stessi codici AU e VST3) si toglie, se no le DAW vedono due plugin uguali
 rm -rf "/Library/Audio/Plug-Ins/Components/FCP SISSY.component" "/Library/Audio/Plug-Ins/VST3/FCP SISSY.vst3"
 U=$(/usr/bin/stat -f%Su /dev/console 2>/dev/null || true)
 if [ -n "$U" ] && [ "$U" != root ]; then

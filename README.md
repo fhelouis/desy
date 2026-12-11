@@ -1,6 +1,6 @@
 # FCP DESY
 
-FCP DESY (called SISSY up to 1.0.0), the de-esser for vocals by Feliciano Chiriaco Plugins (AU / VST3, Mac; Windows and Linux VST3 Beta): tames the esses without a lisp and without eating the t's. Lookahead detection, target level relative to the voice, the whole ess lowered like a fader, T Guard for t, k and p, Delta, up to 7.1.4. C++ engine, web interface.
+FCP DESY, the de-esser for vocals by Feliciano Chiriaco Plugins (AU / VST3, Mac; Windows and Linux VST3 Beta): tames the esses without a lisp and without eating the t's. Lookahead detection, target level relative to the voice, the whole ess lowered like a fader, T Guard for t, k and p, Delta, up to 7.1.4. C++ engine, web interface.
 
 Part of **Feliciano Chiriaco Plugins (FCP)** · https://felicianochiriaco.it/software-desy.html · all FCP software: **FCP Factory** (https://felicianochiriaco.it/software-factory.html).
 
@@ -19,7 +19,7 @@ GNU AGPL-3.0-only (see `LICENSE.txt`), with the additional terms of AGPL §7: vi
 **Feliciano Chiriaco Plugins** · de-esser per la voce: taglia le esse senza renderle scialenghe (lisp) e senza
 mangiare le t. Licenza AGPL-3.0-only (`LICENSE.txt`). Latenza 12 ms, dichiarata all'host.
 
-Fino alla 1.0.0 si chiamava **FCP SISSY**: rinominato DESY l'11/12/2026 (in inglese "sissy" e' una parola offensiva). La 1.0.1 tiene gli stessi codici AU (`aufx Siss Fcpl`) e VST3, l'id `sissy` sul server (email, donazioni, sostenitori) e sposta da sola la cartella dei dati "FCP SISSY" in "FCP DESY": i progetti salvati con SISSY si aprono con DESY (provato in REAPER, VST3 e AU). Gli installer tolgono la vecchia SISSY.
+La 1.0.1 (11/12/2026) cambia il nome del plugin e tiene tutto il resto della 1.0.0: stessi codici AU (`aufx Siss Fcpl`) e VST3, stesso id del prodotto sul server (email, donazioni, sostenitori); la cartella dei dati della 1.0.0 passa da sola a "FCP DESY" e gli installer tolgono la versione 1.0.0. I progetti salvati con la 1.0.0 si aprono con DESY (provato in REAPER, VST3 e AU).
 
 Stato (10/12/2026): **1.0.0 uscita** su Mac (AU e VST3, Apple Silicon e Intel) e, come Beta, su Windows e Linux (VST3).
 AU validato da `auval`; provato in REAPER (VST3 e AU, render identico alla riga di comando), Ableton Live 12 e Logic Pro

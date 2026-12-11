@@ -162,7 +162,7 @@ std::string prefsLang() {  // lang.json: il testo "it" o "en" salvato dall'inter
 
 std::string registerBody(const std::string& email, const std::string& device, const std::string& version,
                          const std::string& os, const std::string& lang) {
-    // "sissy": id del prodotto sul server (registrazioni, donazioni, sostenitori) dal nome della 1.0.0, non cambia
+    // id del prodotto sul server (registrazioni, donazioni, sostenitori) dalla 1.0.0: non cambia
     return std::string("{\"action\":\"register\",\"product\":\"sissy\",\"email\":") + JsonWriter::quote(email) +
            ",\"device\":" + JsonWriter::quote(device) + ",\"version\":" + JsonWriter::quote(version) +
            ",\"os\":" + JsonWriter::quote(os) + ",\"lang\":" + JsonWriter::quote(lang == "it" ? "it" : "en") + "}";

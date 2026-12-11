@@ -1,4 +1,4 @@
-# FCP DESY · brand kit (10/12/2026; fino alla 1.0.0 il plugin si chiamava SISSY, rinominato l'11/12/2026), nello stile dei plugin FCP:
+# FCP DESY · brand kit (10/12/2026; nome nuovo dall'11/12/2026), nello stile dei plugin FCP:
 # simbolo disegnato a sinistra, logotipo a tratto continuo arrotondato, riga di famiglia "FELICIANO CHIRIACO PLUGINS".
 # Simbolo (proposta A, scelta da Feliciano il 10/12/2026): la S, cioe' la esse che il de-esser doma, calligrafica a penna
 # larga, pieni e fili come una firma da fiaba (disegnata qui, niente font), con un diadema inclinato sulla testa della S

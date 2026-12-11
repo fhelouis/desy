@@ -94,7 +94,7 @@ std::string modulePath(const void* addr) {
 #endif
 }
 
-// Fino alla 1.0.0 il plugin si chiamava FCP SISSY: la sua cartella (email, preset, lingua) diventa quella di DESY
+// La cartella della 1.0.0 (nome precedente: email, preset, lingua) diventa quella di DESY
 // al primo avvio. Se non si puo' spostare si continua a usare quella vecchia, cosi' non si perde niente.
 static std::string withLegacy(const std::string& base) {
     if (base.empty()) return base;

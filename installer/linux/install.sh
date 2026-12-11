@@ -14,7 +14,7 @@ fi
 [ -d "$HERE/FCP DESY.vst3" ] || { echo "FCP DESY.vst3 not found next to install.sh"; exit 1; }
 mkdir -p "$VST3"
 rm -rf "$VST3/FCP DESY.vst3"
-# fino alla 1.0.0 il plugin si chiamava FCP SISSY (stessi codici VST3): si toglie, se no le DAW vedono due plugin uguali
+# la 1.0.0 (nome precedente, stessi codici VST3) si toglie, se no le DAW vedono due plugin uguali
 rm -rf "$VST3/FCP SISSY.vst3"
 cp -R "$HERE/FCP DESY.vst3" "$VST3/"
 chmod +x "$HERE"/*.AppImage 2>/dev/null || true

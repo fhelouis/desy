@@ -42,7 +42,7 @@ Section "FCP DESY"
   File "${SRC}\FCP-Factory-win-setup.exe"
   CreateDirectory "$COMMONFILES64\VST3"
   RMDir /r "$COMMONFILES64\VST3\FCP DESY.vst3"
-  ; fino alla 1.0.0 il plugin si chiamava FCP SISSY (stessi codici VST3): si toglie, se no le DAW vedono due plugin uguali
+  ; la 1.0.0 (nome precedente, stessi codici VST3) si toglie, se no le DAW vedono due plugin uguali
   RMDir /r "$COMMONFILES64\VST3\FCP SISSY.vst3"
   Delete "$PROGRAMFILES64\FCP SISSY\README - License and privacy.txt"
   Delete "$PROGRAMFILES64\FCP SISSY\LEGGIMI - Licenza e privacy.txt"
