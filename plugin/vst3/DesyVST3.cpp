@@ -378,5 +378,5 @@ private:
 
 BEGIN_FACTORY_DEF("FCP Plugins", "https://felicianochiriaco.it", "")
 DEF_CLASS2(INLINE_UID_FROM_FUID(kDesyUid), PClassInfo::kManyInstances, kVstAudioEffectClass, "FCP DESY",
-           0, "Fx|Dynamics", "1.0.1", kVstVersionString, DesyVst::create)
+           0, "Fx|Dynamics", "1.0.2", kVstVersionString, DesyVst::create)
 END_FACTORY

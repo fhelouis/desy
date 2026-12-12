@@ -18,7 +18,7 @@
 
 namespace desy {
 
-constexpr const char* kDesyVersion = "1.0.1";
+constexpr const char* kDesyVersion = "1.0.2";
 
 class DesyCore {
 public:
@@ -63,7 +63,7 @@ public:
     void attachUi(std::function<void(const std::string&)> emit);
     void detachUi();
     void handle(const std::string& json);
-    std::string versionTag() const;  // es. "1.0.1 (AU)"
+    std::string versionTag() const;  // es. "1.0.2 (AU)"
     int inOrder() const { return inOrder_.load(); }
     int outOrder() const { return outOrder_.load(); }
 

@@ -2,7 +2,7 @@
 ; - plugin VST3 nella cartella comune C:\Program Files\Common Files\VST3 (tutte le DAW la controllano);
 ; - README, LEGGIMI, LICENSE e l'installer di FCP Factory in C:\Program Files\FCP DESY, con il disinstallatore;
 ; - alla fine propone FCP Factory (niente domanda nelle installazioni silenziose).
-; makensis -DVERSION=1.0.1 -DSRC=<cartella con FCP DESY.vst3, i txt e FCP-Factory-win-setup.exe> -DOUT=<setup.exe> desy-setup.nsi
+; makensis -DVERSION=1.0.2 -DSRC=<cartella con FCP DESY.vst3, i txt e FCP-Factory-win-setup.exe> -DOUT=<setup.exe> desy-setup.nsi
 Unicode true
 SetCompressor /SOLID lzma
 !include "MUI2.nsh"

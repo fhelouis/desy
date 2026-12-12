@@ -20,7 +20,7 @@ export ZIG_GLOBAL_CACHE_DIR=${ZIG_GLOBAL_CACHE_DIR:-${TMPDIR:-/tmp}/zig-cache} Z
 JOBS=${JOBS:-$(sysctl -n hw.ncpu 2>/dev/null || echo 4)}
 WHAT=${1:-all}
 VERSION=$(sed -n 's/.*kDesyVersion = "\([^"]*\)".*/\1/p' plugin/core/DesyCore.h | head -1)
-[[ -n $VERSION ]] || VERSION=1.0.1
+[[ -n $VERSION ]] || VERSION=1.0.2
 
 VST3SDK=../PRECISION/third_party/vst3sdk
 WEBVIEW2=../PRECISION/third_party/webview2

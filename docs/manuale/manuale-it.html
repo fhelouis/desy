@@ -39,7 +39,7 @@
 <h2 id="install">2. Installazione</h2>
 <p>Scarichi DESY dalla sua pagina su <b>felicianochiriaco.it</b> (dopo aver inserito l'email) oppure da <b>FCP Factory</b>, che sceglie da sola il file giusto per il tuo computer.</p>
 <h3>macOS (11 Big Sur o successivo)</h3>
-<p>Ci sono due installer: <code>FCP-DESY-1.0.1-AppleSilicon.pkg</code> per i Mac M1, M2, M3, M4 e <code>FCP-DESY-1.0.1-Intel.pkg</code> per i Mac Intel (menu Apple › Informazioni su questo Mac › Chip o Processore). L'installer mette:</p>
+<p>Ci sono due installer: <code>FCP-DESY-1.0.2-AppleSilicon.pkg</code> per i Mac M1, M2, M3, M4 e <code>FCP-DESY-1.0.2-Intel.pkg</code> per i Mac Intel (menu Apple › Informazioni su questo Mac › Chip o Processore). L'installer mette:</p>
 <table><tr><th>Cosa</th><th>Dove</th></tr>
 <tr><td>Audio Unit (FCP DESY.component)</td><td>/Library/Audio/Plug-Ins/Components</td></tr>
 <tr><td>VST3 (FCP DESY.vst3)</td><td>/Library/Audio/Plug-Ins/VST3</td></tr>
@@ -50,9 +50,9 @@
 <li>Apri la DAW e, se serve, fai ripetere la scansione dei plugin. DESY si trova sotto <b>FCP Plugins › FCP DESY</b> (Audio Unit: <code>aufx Siss Fcpl</code>).</li>
 </ol>
 <h3>Windows 10 / 11 (Beta)</h3>
-<p>Il setup <code>FCP-DESY-1.0.1-Windows-x64-setup.exe</code> installa il VST3 in <code>C:\Program Files\Common Files\VST3</code>, la cartella che tutte le DAW controllano, e mette README, LEGGIMI, licenza e l'installer di FCP Factory in <code>C:\Program Files\FCP DESY</code>. Alla fine propone di installare anche FCP Factory. Il setup non è firmato: se Windows dice «PC protetto da Windows», clic su <b>Ulteriori informazioni › Esegui comunque</b>. La finestra del plugin usa il componente web di Windows (WebView2), già presente su Windows 10 e 11 aggiornati. Si toglie da Impostazioni › App › FCP DESY.</p>
+<p>Il setup <code>FCP-DESY-1.0.2-Windows-x64-setup.exe</code> installa il VST3 in <code>C:\Program Files\Common Files\VST3</code>, la cartella che tutte le DAW controllano, e mette README, LEGGIMI, licenza e l'installer di FCP Factory in <code>C:\Program Files\FCP DESY</code>. Alla fine propone di installare anche FCP Factory. Il setup non è firmato: se Windows dice «PC protetto da Windows», clic su <b>Ulteriori informazioni › Esegui comunque</b>. La finestra del plugin usa il componente web di Windows (WebView2), già presente su Windows 10 e 11 aggiornati. Si toglie da Impostazioni › App › FCP DESY.</p>
 <h3>Linux (Beta)</h3>
-<p>L'archivio <code>FCP-DESY-1.0.1-Linux-x64.tar.gz</code> contiene il VST3, <code>install.sh</code>, README, LEGGIMI e FCP Factory (AppImage). Estrai l'archivio e lancia <code>./install.sh</code>: copia il plugin in <code>~/.vst3</code> senza permessi di amministratore (<code>./install.sh --uninstall</code> lo toglie). Su Linux, per ora, il plugin mostra i <b>controlli generici della DAW</b> (tutti i parametri, automatizzabili) e prende l'<b>email</b> da FCP Factory o da FCP PRECISION: avvia una volta FCP Factory e inserisci lì l'email.</p>
+<p>L'archivio <code>FCP-DESY-1.0.2-Linux-x64.tar.gz</code> contiene il VST3, <code>install.sh</code>, README, LEGGIMI e FCP Factory (AppImage). Estrai l'archivio e lancia <code>./install.sh</code>: copia il plugin in <code>~/.vst3</code> senza permessi di amministratore (<code>./install.sh --uninstall</code> lo toglie). Su Linux, per ora, il plugin mostra i <b>controlli generici della DAW</b> (tutti i parametri, automatizzabili) e prende l'<b>email</b> da FCP Factory o da FCP PRECISION: avvia una volta FCP Factory e inserisci lì l'email.</p>
 <div class="note">Le versioni Windows e Linux sono <b>Beta</b>: compilate dallo stesso codice del Mac, ma non ancora provate su quei sistemi. Se trovi un problema scrivi a Feliciano: ogni segnalazione aiuta.</div>
 
 <h2 id="first">3. Primo avvio: email e sostegno</h2>

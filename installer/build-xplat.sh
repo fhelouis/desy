@@ -6,7 +6,7 @@
 # Copyright (C) 2026 Feliciano Chiriaco - AGPL-3.0-only
 set -e
 cd "${0:A:h}/.."
-V=$(sed -n 's/.*kDesyVersion = "\([^"]*\)".*/\1/p' plugin/core/DesyCore.h | head -1); [[ -n $V ]] || V=1.0.1
+V=$(sed -n 's/.*kDesyVersion = "\([^"]*\)".*/\1/p' plugin/core/DesyCore.h | head -1); [[ -n $V ]] || V=1.0.2
 FD=../VIXER/FCP-FACTORY-app/dist
 NSIS=${NSIS:-$HOME/Library/Caches/electron-builder/nsis/nsis-3.0.4.1}
 python3 -I installer/readme-xplat.py >/dev/null

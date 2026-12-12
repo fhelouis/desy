@@ -19,6 +19,8 @@ GNU AGPL-3.0-only (see `LICENSE.txt`), with the additional terms of AGPL §7 (se
 **Feliciano Chiriaco Plugins** · de-esser per la voce: taglia le esse senza renderle scialenghe (lisp) e senza
 mangiare le t. Licenza AGPL-3.0-only (`LICENSE.txt`). Latenza 12 ms, dichiarata all'host.
 
+La 1.0.2 (12/12/2026) non cambia suono ne' comandi: alza il numero di versione della Audio Unit (`version` in `AudioComponents`, 65538), cosi' Logic Pro rilegge il plugin e mostra FCP DESY anche a chi aveva la 1.0.0. `make au-version` (dentro `make plugins`) ferma la build se quell'intero non segue `kDesyVersion`.
+
 La 1.0.1 (11/12/2026) cambia il nome del plugin e tiene tutto il resto della 1.0.0: stessi codici AU (`aufx Siss Fcpl`) e VST3, stesso id del prodotto sul server (email, donazioni, sostenitori); la cartella dei dati della 1.0.0 passa da sola a "FCP DESY" e gli installer tolgono la versione 1.0.0. I progetti salvati con la 1.0.0 si aprono con DESY (provato in REAPER, VST3 e AU).
 
 Stato (10/12/2026): **1.0.0 uscita** su Mac (AU e VST3, Apple Silicon e Intel) e, come Beta, su Windows e Linux (VST3).
@@ -136,7 +138,7 @@ ne ricava `engine/include/desy/Presets.h` e `ui/presets-data.js`. Preset dell'ut
 ## Rilascio
 
 ```
-make pkg                                              # build/FCP-DESY-1.0.1-AppleSilicon.pkg e -Intel.pkg (con FCP Factory)
+make pkg                                              # build/FCP-DESY-1.0.2-AppleSilicon.pkg e -Intel.pkg (con FCP Factory)
 ZIG=.../zig zsh tools/cross-build.sh all              # build/win-x64 e build/linux-x64
 NSIS=.../nsis zsh installer/build-xplat.sh all        # setup .exe e .tar.gz (con FCP Factory)
 electron docs/manuale/genera-pdf.js                   # manuali e guide rapide PDF (schermate: tools/screenshots.js)
