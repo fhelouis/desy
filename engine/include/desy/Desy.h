@@ -1,5 +1,5 @@
 // FCP DESY - de-esser per la voce: taglia le esse senza renderle scialenghe e senza mangiare le t.
-// Copyright (C) 2026 Feliciano Chiriaco - AGPL-3.0-only (vedi LICENSE.txt)
+// Copyright (C) 2026 Feliciano Chiriaco - AGPL-3.0-only (vedi LICENSE.txt e NOTICE.txt)
 //
 // Perche' i de-esser classici sbagliano (misure su una voce rap di prova, 132 esse):
 //   - la s di molti rapper sta in alto (centro ~9,8 kHz, 8-12 kHz), mentre i de-esser tagliano a 5-7 kHz: per domarla
