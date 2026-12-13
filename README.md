@@ -130,7 +130,7 @@ ne ricava `engine/include/desy/Presets.h` e `ui/presets-data.js`. Preset dell'ut
 - `plugin/` AU (API C) e VST3 (SDK di PRECISION), nucleo comune `DesyCore`, email obbligatoria (`Account`, condivisa
   con PRECISION e Factory)
 - `ui/` pannello compatto in colori pastello (rosa e azzurro) sull'impianto di HOMER; prova nel browser: configurazione `desy-ui` in
-  `.claude/launch.json` (misure finte)
+  `launch.json` (misure finte)
 - `installer/` pkg Mac, setup Windows (NSIS), tar.gz Linux, link di Drive (`drive-links.json`)
 - `docs/manuale/` manuale e guida rapida IT/EN (HTML -> PDF)
 - brand kit: `VIXER/brand/desy/` (`python3 -I brand/desy/genera-brand.py` da VIXER)

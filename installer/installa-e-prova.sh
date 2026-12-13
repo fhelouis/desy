@@ -1,7 +1,7 @@
 #!/bin/bash
 # FCP DESY: compila, installa i plugin nel Mac, li fa validare da macOS (auval), controlla che macOS veda la versione giusta
 # della Audio Unit (da li' Logic decide se rileggere il nome), rifa' i PDF dei manuali e crea gli installer .pkg.
-# Va lanciato dal Terminale (fuori dal sandbox di Claude):  bash "DESY/installer/installa-e-prova.sh"
+# Va lanciato dal Terminale (non da un ambiente isolato):  bash "DESY/installer/installa-e-prova.sh"
 set -euo pipefail
 cd "$(dirname "$0")/.."
 V=$(sed -n 's/.*kDesyVersion = "\([^"]*\)".*/\1/p' plugin/core/DesyCore.h | head -1)

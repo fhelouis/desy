@@ -18,7 +18,7 @@
 
 namespace desy {
 
-constexpr const char* kDesyVersion = "1.0.2";
+constexpr const char* kDesyVersion = "1.0.3";
 
 class DesyCore {
 public:
